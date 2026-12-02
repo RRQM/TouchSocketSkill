@@ -7,6 +7,8 @@ description: Build, review, refactor, test, or explain code that uses or changes
 
 ## Start Here
 
+For a migration to TouchSocket 5.0, a 5.0 upgrade audit, or staged compatibility fixes, first read [TouchSocket 5.0 upgrade guidance](skills/touchsocket-upgrade-5/SKILL.md). Installing this root skill includes that guidance; do not require a second installation to follow its relative references. Its target-version migration rules take precedence over historical pre-5.0 API examples in this skill's references; applicable user and repository instructions still govern the work.
+
 Use this skill whenever a task touches TouchSocket usage, package choice, source changes, examples, or API validation. If a TouchSocket/TouchSocketPro source checkout is available, treat it as the primary source of truth for implementation details. In command examples, `$TouchSocketRepo` means the optional local checkout root.
 
 Before answering or editing:
@@ -30,7 +32,7 @@ Before answering or editing:
 
 - Do not guess namespaces, extension method names, or option names. Search the local source checkout first when available; otherwise infer from the user's project references, package version, and nearby code.
 - If a source checkout is available, start searches from `Src/<AssemblyName>` and then broaden to tests.
-- For TouchSocketPro professional features, check licensing/enterprise helpers in `Src/TouchSocketPro` and the `TouchSocketPro.*` assembly before assuming open-source behavior.
+- For TouchSocketPro professional features, first identify the target version's distribution. For 5.0 unified source packages, inspect package Readme/build assets and `Src/TouchSocketPro.Shared` when available; do not recommend historical `TouchSocketPro.*` runtime packages based on older references. Check licensing and module selection before assuming open-source behavior.
 - Prefer async APIs and current setup flow: `SetupAsync(new TouchSocketConfig()...)`, then `StartAsync()` for services or `ConnectAsync()` for clients.
 - Configure TouchSocket objects through `TouchSocketConfig`, commonly with `SetListenIPHosts`, `SetRemoteIPHost`, `ConfigureContainer`, `ConfigurePlugins`, protocol-specific `Set*Option`, and `SetDataHandlingAdapter`.
 - Add features through plugin-manager/container extension methods when available instead of manually wiring internal classes.

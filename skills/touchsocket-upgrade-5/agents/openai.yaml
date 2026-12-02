@@ -1,0 +1,4 @@
+interface:
+  display_name: "TouchSocket 5.0 升级"
+  short_description: "指导 TouchSocket 5.0 包迁移、日志与 DI 适配及编译诊断"
+  default_prompt: "使用 $touchsocket-upgrade-5 将当前解决方案迁移到指定的 TouchSocket 5.0 版本，按授权范围修复并记录剩余问题。"

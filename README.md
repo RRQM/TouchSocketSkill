@@ -4,6 +4,8 @@
 
 仓库根目录本身就是一个完整 Skill。安装后 Skill 名称为 `touchsocket`。
 
+另包含独立的 [touchsocket-upgrade-5](skills/touchsocket-upgrade-5/SKILL.md)，用于 4.3 → 5.0 的包、日志、DI、接收器、序列化及授权迁移。安装整个仓库后使用 `$touchsocket` 即会按任务读取内置升级规则，无需重复安装子技能。需要独立调用 `$touchsocket-upgrade-5` 时，再按下文单独安装。
+
 ## 适用场景
 
 当任务涉及以下内容时使用本 Skill：
@@ -25,13 +27,20 @@ TouchSocketSkill/
 ├── LICENSE
 ├── agents/
 │   └── openai.yaml
-└── references/
-    ├── assembly-catalog.md
-    ├── core-networking.md
-    ├── industrial-pro.md
-    ├── repository-workflow.md
-    ├── rpc-http-messaging.md
-    └── source-generators.md
+├── references/
+│   ├── assembly-catalog.md
+│   ├── core-networking.md
+│   ├── industrial-pro.md
+│   ├── repository-workflow.md
+│   ├── rpc-http-messaging.md
+│   └── source-generators.md
+└── skills/
+    └── touchsocket-upgrade-5/
+        ├── SKILL.md
+        ├── agents/openai.yaml
+        └── references/
+            ├── api-migration.md
+            └── validation.md
 ```
 
 ## Skill 规范
@@ -52,7 +61,7 @@ TouchSocketSkill/
 可以将仓库克隆或复制到 Codex skills 目录：
 
 ```powershell
-git clone https://github.com/RRQM/TouchSocketSkill.git $env:USERPROFILE\.codex\skills\touchsocket
+git clone https://github.com/RRQM/TouchSocketSkill.git "$env:USERPROFILE\.codex\skills\touchsocket"
 ```
 
 如果已经克隆到其他目录，也可以复制：
@@ -62,6 +71,29 @@ Copy-Item -Recurse -Force <repo-path> $env:USERPROFILE\.codex\skills\touchsocket
 ```
 
 安装后，新会话中可通过 `$touchsocket` 显式触发，或在 TouchSocket 相关任务中自动触发。
+
+### 从 4.3 升级到 5.0
+
+已安装旧版技能时，先在技能检出目录检查本地改动，再按现有 Git 流程更新；不要直接覆盖本地定制。打开待升级项目的新会话，指定解决方案、目标版本与需要修复的范围，例如：
+
+```text
+使用 $touchsocket，将当前解决方案从 TouchSocket 4.3 升级到 5.0.0-beta.286。
+保留已有业务行为和包管理方式，修复兼容问题，运行完整方案构建和相关通信验证，记录未解决的问题。
+```
+
+版本号只是示例，替换为项目需要的目标版本。只想了解迁移成本时可写“只升级包并诊断，先不修业务代码”；只修一部分时明确写出日志、DI 或其他类别。技能会区分开源 DLL 与统一 Pro 源码包、运行框架与 C# 编译工具，以及构建、通信运行和授权验证。
+
+独立安装子技能时，在已克隆的本仓库根目录执行以下命令，目标目录应尚不存在：
+
+```powershell
+$upgradeSkillPath = Join-Path $env:USERPROFILE '.codex\skills\touchsocket-upgrade-5'
+if (Test-Path -LiteralPath $upgradeSkillPath) {
+    throw '升级技能目录已存在，请先检查本地定制并按原安装方式更新。'
+}
+Copy-Item -LiteralPath '.\skills\touchsocket-upgrade-5' -Destination $upgradeSkillPath -Recurse
+```
+
+新会话中用 `$touchsocket-upgrade-5` 替换上例的 `$touchsocket`。子技能包含自己的参考文件，不要求拥有本地 Pro 源码。技能中的历史验证版本不等于推荐目标版本，也不提供或替代 Pro 许可证。
 
 ## 使用方式
 
