@@ -1,0 +1,5 @@
+interface:
+
+  default_prompt: "使用 $touchsocket-troubleshoot，复现当前问题、定位根因并验证修复结果。"
+  short_description: "定位包还原、构建、配置、连接、收发、超时、内存与授权问题并验证修复"
+  display_name: "TouchSocket 排错"
