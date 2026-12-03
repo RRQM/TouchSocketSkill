@@ -1,88 +1,57 @@
-# Assembly Catalog
+# 组件与包索引
 
-Use this file to choose the package/assembly before editing or writing example code. Each entry lists the observed role and immediate project references from `Src/*.csproj`.
+由维护仓库的组件目录生成。先核实实际包及公开 API，不能把源码项目名当成 NuGet 分发名。Pro 列统一引用 TouchSocketPro，不安装旧专业版分包。没有开源包的记录不代表可以猜一个同名包。
 
-## Foundation
+| 组件 | 开源 NuGet | 统一 Pro 模块 | 用途 |
+| --- | --- | --- | --- |
+| BytesPool 字节读写 | TouchSocket.Core | 默认包含 | 协议构建解析、内存拥有权与稳态分配优化 |
+| 数据处理适配器 | TouchSocket.Core | 默认包含 | IoT、PLC、上位机和设备协议分帧及模型解析 |
+| WaitPool 请求等待 | TouchSocket.Core | 默认包含 | 参考 Modbus 的事务匹配、待处理对象复用与取消关闭 |
+| TCP / TLS | TouchSocket | 默认包含 | 设备长连接、会话和适配器分帧 |
+| UDP | TouchSocket | 默认包含 | 独立数据报、广播与端点收发 |
+| NamedPipe | TouchSocket.NamedPipe | TSP_NAMEDPIPE | 本机进程通信 |
+| 串口 | TouchSocket.SerialPorts | TSP_SERIALPORTS | 仪器仪表、扫码器，现代框架补 System.IO.Ports |
+| Pipeline | Pro 专有 | 默认包含 | Pro 管道读写与可替换连接，不猜独立管道包 |
+| HTTP / WebSocket | TouchSocket.Http | TSP_HTTP | HTTP 请求响应、SSE、静态资源和实时消息 |
+| WebAPI | TouchSocket.WebApi | TSP_WEBAPI | 业务方法映射与参数绑定 |
+| Swagger | TouchSocket.WebApi.Swagger | TSP_WEBAPI_SWAGGER | WebAPI 接口查看和调试 |
+| Socket.IO | TouchSocket.SocketIo | TSP_SOCKETIO | 事件、Ack 与命名空间，服务端按分发核实 |
+| RPC 基础 | TouchSocket.Rpc | TSP_RPC | 契约、注册、代理、调用上下文 |
+| DMTP | TouchSocket.Dmtp | TSP_DMTP | 双向 RPC、路由、通道与文件扩展 |
+| JSON-RPC | TouchSocket.JsonRpc | TSP_JSONRPC | 接入约定的 JSON-RPC 对端 |
+| XML-RPC | TouchSocket.XmlRpc | TSP_XMLRPC | 接入约定的 XML-RPC 对端 |
+| MQTT RPC | TouchSocket.Mqtt.Rpc | TSP_MQTT_RPC | MQTT 消息通道上的远程方法调用 |
+| MQTT | TouchSocket.Mqtt | TSP_MQTT | 客户端、Broker、发布订阅与会话 |
+| Modbus | TouchSocket.Modbus | TSP_MODBUS | 开源主站，Pro 从站与相关扩展 |
+| PLC Bridge | Pro 专有 | TSP_PLCBRIDGES | Pro 点位采集、驱动与请求合并 |
+| S7 | Pro 专有 | TSP_S7 | Pro 西门子设备接入，型号与访问能力按实际验证 |
+| HSMS / SECS-II | TouchSocket.Semi | TSP_SEMI | 半导体设备与主机消息交互 |
+| Redis | TouchSocket.Redis | TSP_REDIS | RESP 客户端及实现范围内的兼容服务端 |
+| SSH / SFTP | Pro 专有 | TSP_SSH | Pro 命令、Shell 与文件操作，补密码学依赖 |
+| MCP | TouchSocket.Mcp | TSP_MCP | 工具、资源、提示模板和客户端，补 AI.Abstractions |
+| CoAP | TouchSocket.CoAP | TSP_COAP | 受限设备请求响应，功能按实际实现核对 |
+| Generic Host | TouchSocket.Hosting | TSP_HOSTING | 复用后台应用容器和生命周期 |
+| ASP.NET Core | TouchSocket.AspNetCore | TSP_ASPNETCORE | 复用 Web 宿主，核实框架与 AspNetCore.App |
+| RPC 限流 | TouchSocket.Rpc.RateLimiting | TSP_RPC_RATELIMITING | RPC 调用限流，补 System.Threading.RateLimiting |
+| DMTP 像素流 | Pro 专有 | TSP_DMTP_PIXSTREAM | Pro 图像传输，核实平台及 SkiaSharp 本机依赖 |
+| SMB | Pro 专有 | TSP_SMB | SMB 共享客户端、认证、目录与文件操作 |
+| KCP | 先核实公开入口 | 核实目标包 | 先核实公共入口，内部中继类型不是独立组件证据 |
+| Unix Domain Socket · NEW | Pro 专有 | 默认包含 | 本机可靠字节流，系统能力、唯一套接字路径及连接清理 |
+| Memory / SharedMemory 传输 | Pro 专有 | 默认包含 | 进程内闭环及本机进程间共享内存 |
+| TCP / UDP EndPoint 构造 · NEW | Pro 专有 | 默认包含 | 监听器直接接收 IPEndPoint，端口 0 动态绑定 |
+| HttpTransportClient · NEW | Pro 专有 | TSP_HTTP | 通用传输 HTTP/1.1、HTTP/2、重定向与升级 |
+| HttpServer / IHttpServer · NEW | Pro 专有 | TSP_HTTP | 直接属性服务端、会话查询与连接管理 |
+| Socket.IO 服务端 | Pro 专有 | TSP_SOCKETIO | 事件、Ack、命名空间及 HTTP 传输接入 |
+| DmtpClient / DmtpServer / IDmtpServer · NEW | Pro 专有 | TSP_DMTP | 直接属性双向 RPC、握手与会话管理 |
+| MqttClient / MqttServer / IMqttServer · NEW | Pro 专有 | TSP_MQTT | 直接属性 MQTT、Broker、订阅发布和会话管理 |
+| McpClient / McpServer / IMcpServer · NEW | Pro 专有 | TSP_MCP | 新增通用传输 MCP，初始化、分页、工具调用和会话关闭 |
+| ASP.NET Core MCP · NEW | Pro 专有 | TSP_MCP | AddMcpServer / UseMcp，共享容器与生命周期，另启 TSP_ASPNETCORE |
+| ASP.NET Core DMTP / MQTT · NEW | Pro 专有 | TSP_ASPNETCORE | AddDmtpServer/UseDmtp、AddMqttServer/UseMqtt 和协议服务接口 |
+| ModbusMaster / ModbusSlave · NEW | Pro 专有 | TSP_MODBUS | 传输连接与主从角色解耦，显式 Mbap/Rtu，站点映射 |
+| S7Server | Pro 专有 | TSP_S7 | DB 与区域内存映射，客户端读写模拟闭环 |
+| SMB 共享服务端 | Pro 专有 | TSP_SMB | 共享根目录、身份验证与文件访问 |
+| DMTP 文件与多连接传输 | Pro 专有 | TSP_DMTP | FileOperator、MultithreadingFileOperator、分块与续传 |
+| DMTP 远程流 / 访问 | Pro 专有 | TSP_DMTP | 流映射、目录信息、审批及拥有权 |
+| DMTP 路由包 / 中继 | Pro 专有 | TSP_DMTP | 定向路由、双端身份、通道及连接清理 |
 
-| Assembly | Role | References |
-|---|---|---|
-| `TouchSocket.Core` | Foundation utilities: memory/object/file pools, stream unpacking, wait pools, AppMessenger, encryption, XML storage, binary serialization, logging, DI abstractions, shared lifecycle/result types. | none |
-| `TouchSocket` | Core socket networking for TCP, UDP, SSL, data adapters, connection/session abstractions, waiting client helpers, plugin contracts. | `TouchSocket.Core` |
-| `TouchSocket.Core.DependencyInjection` | Adapter from TouchSocket IOC abstractions to `IServiceCollection`. | `TouchSocket.Core` |
-| `TouchSocket.Core.Autofac` | Adapter from TouchSocket IOC abstractions to Autofac. | `TouchSocket.Core` |
-| `TouchSocket.Hosting` | Generic Host integration for TCP, UDP, NamedPipe, DMTP, SerialPort and related services. | `TouchSocket.Core.DependencyInjection`, `TouchSocket` |
-| `TouchSocket.AspNetCore` | ASP.NET Core integration for TouchSocket WebApi, DMTP, WebSocket, HTTP services. | `TouchSocket.Dmtp`, `TouchSocket.Hosting` |
-
-## Transports And Protocols
-
-| Assembly | Role | References |
-|---|---|---|
-| `TouchSocket.NamedPipe` | Named pipe server/client with TCP-like lifecycle, multi-pipe listen names, stream parsing. | `TouchSocket` |
-| `TouchSocket.SerialPorts` | Serial port client/framework with connection lifecycle and data adapter support. | `TouchSocket` |
-| `TouchSocket.Http` | HTTP/1.1 server/client, connection-based HTTP client, WebSocket, SSE, static pages, upload/download helpers. | `TouchSocket` |
-| `TouchSocket.CoAP` | CoAP RFC 7252 client/server over UDP; CON/NON/ACK/RST and GET/POST/PUT/DELETE support. | `TouchSocket` |
-| `TouchSocket.SocketIo` | Socket.IO client for Engine.IO v3/v4, Socket.IO 3.x/4.x, WebSocket/long-polling, namespaces, emit/ack. | `TouchSocket` |
-
-## RPC And Messaging
-
-| Assembly | Role | References |
-|---|---|---|
-| `TouchSocket.Rpc` | Shared RPC management platform: `RpcStore`, server lifetimes, call context, invoke options/results, dispatch proxy base, code generation helpers. | `TouchSocket.Core` |
-| `TouchSocket.Rpc.RateLimiting` | Rate limiting extension for RPC families including DMTP RPC, WebApi, JsonRpc, XmlRpc. | `TouchSocket.Rpc` |
-| `TouchSocket.Dmtp` | Duplex Message Transport Protocol: verification token, actor, channels, routing, DMTP RPC, file transfer, Redis feature, TCP/UDP/HTTP/WebSocket DMTP components. | `TouchSocket.Http`, `TouchSocket.Rpc` |
-| `TouchSocket.WebApi` | HTTP WebApi RPC server/client, route attributes, query/form/body/header binding, OpenAPI metadata model. | `TouchSocket.Http`, `TouchSocket.Rpc` |
-| `TouchSocket.WebApi.Swagger` | Embedded Swagger page for debugging TouchSocket.WebApi. | `TouchSocket.WebApi` |
-| `TouchSocket.JsonRpc` | JSON-RPC server/client over TCP, HTTP, WebSocket. | `TouchSocket.WebApi` |
-| `TouchSocket.XmlRpc` | XML-RPC server/client with XML-RPC type support and CookComputing.XmlRpcV2 interop intent. | `TouchSocket.WebApi` |
-| `TouchSocket.Mqtt` | MQTT server/client over TCP and WebSocket; MQTT v3.1.1/v5 message model, broker, subscriptions. | `TouchSocket.Http` |
-| `TouchSocket.Mqtt.Rpc` | RPC over MQTT clients using JSON encoded request/response. | `TouchSocket.Mqtt`, `TouchSocket.Rpc` |
-| `TouchSocket.Mcp` | MCP server/client over stdio and Streamable HTTP, with tools/resources/prompts attributes. | `TouchSocket.Http`, `TouchSocket.Rpc` |
-
-## Industrial And Device Protocols
-
-| Assembly | Role | References |
-|---|---|---|
-| `TouchSocket.Modbus` | Modbus master library: TCP, UDP, RTU, RTU-over-TCP, RTU-over-UDP masters. | `TouchSocket.SerialPorts`, `TouchSocket` |
-| `TouchSocket.Semi` | Semiconductor protocols: HSMS (SEMI E37) transport and SECS-II (SEMI E5) item parsing/serialization. | `TouchSocket` |
-
-## Professional Edition
-
-| Assembly | Role | References |
-|---|---|---|
-| `TouchSocketPro` | Professional base package, enterprise attributes/license helpers, professional socket plugin extensions. | `TouchSocket` |
-| `TouchSocketPro.Dmtp` | Professional DMTP extensions: named-pipe DMTP, client factories, remote access, remote stream, relay, event bus, message queue, route packages, multithread file transfer. | `TouchSocket.Dmtp`, `TouchSocket.NamedPipe`, `TouchSocketPro` |
-| `TouchSocketPro.Dmtp.PixStream` | Professional DMTP pixel stream extension, full-frame and delta-frame BGR24 transfer, route support. | `TouchSocketPro.Dmtp` |
-| `TouchSocketPro.Hosting` | Professional Generic Host integration for TCP, UDP, NamedPipe, DMTP, SerialPort, NamedPipeDmtp. | `TouchSocket.Hosting`, `TouchSocketPro.Dmtp` |
-| `TouchSocketPro.AspNetCore` | Professional ASP.NET Core integration with pro DMTP and base AspNetCore features. | `TouchSocket.AspNetCore`, `TouchSocketPro.Dmtp` |
-| `TouchSocketPro.PlcBridges` | PLC data bridge framework: drives, operators, address ranges, request merging, PLC object/field attributes. | `TouchSocketPro` |
-| `TouchSocketPro.Modbus` | Professional Modbus slave library plus PLC bridge drives for Modbus partitions. | `TouchSocket.Modbus`, `TouchSocketPro.PlcBridges`, `TouchSocketPro` |
-| `TouchSocketPro.SocketIo` | Professional Socket.IO server, session service, WebSocket/long-polling server feature, DI integration. | `TouchSocket.Http`, `TouchSocket.SocketIo` |
-
-## Source Generators
-
-| Assembly | Consumer Area |
-|---|---|
-| `TouchSocket.Core.SourceGenerator` | Common source generation analyzer included by most non-generator assemblies. |
-| `TouchSocket.Rpc.SourceGenerator` | RPC interface/proxy/server related generation. |
-| `TouchSocket.Dmtp.SourceGenerator` | DMTP-specific generated contracts. |
-| `TouchSocket.WebApi.SourceGenerator` | WebApi generated client/proxy contracts. |
-| `TouchSocket.JsonRpc.SourceGenerator` | JsonRpc generated client/proxy contracts. |
-| `TouchSocket.XmlRpc.SourceGenerator` | XmlRpc generated client/proxy contracts. |
-| `TouchSocket.Mqtt.Rpc.SourceGenerator` | MQTT RPC generated client/proxy contracts. |
-| `TouchSocketPro.PlcBridges.SourceGenerator` | PLC object/operator generated helpers. |
-
-## Selection Heuristics
-
-- Need raw TCP/UDP/SSL or packet framing: start with `TouchSocket`.
-- Need HTTP, WebSocket, static files, SSE, upload/download: start with `TouchSocket.Http`.
-- Need RPC-independent shared abstractions: start with `TouchSocket.Rpc`.
-- Need DMTP actor/routing/channel/RPC/file/Redis: start with `TouchSocket.Dmtp`.
-- Need REST-like RPC over HTTP: start with `TouchSocket.WebApi`; add `TouchSocket.WebApi.Swagger` only for browser debugging.
-- Need JSON-RPC or XML-RPC: start with the matching RPC assembly, then inspect `TouchSocket.WebApi` for shared HTTP call context behavior.
-- Need MQTT broker/client/subscription or MQTT v5: start with `TouchSocket.Mqtt`.
-- Need MQTT-based RPC: use both `TouchSocket.Mqtt.Rpc` and `TouchSocket.Mqtt`.
-- Need Modbus master: `TouchSocket.Modbus`. Need slave: `TouchSocketPro.Modbus`.
-- Need PLC request coalescing/object mapping: `TouchSocketPro.PlcBridges`.
-- Need Socket.IO client only: `TouchSocket.SocketIo`. Need Socket.IO server: `TouchSocketPro.SocketIo`.
-- Need Generic Host integration: `TouchSocket.Hosting` or `TouchSocketPro.Hosting`.
-- Need ASP.NET Core integration: `TouchSocket.AspNetCore` or `TouchSocketPro.AspNetCore`.
+具体包版本、外部依赖、目标框架和授权以消费项目及包内 Readme 为准。此索引不固定默认安装版本，不承诺所有承载或设备支持范围。

@@ -1,52 +1,37 @@
-# Source Generators
+# 源生成器与消费契约
 
-All TouchSocket source generators target `netstandard2.0` and reference `Microsoft.CodeAnalysis.CSharp`. Most non-generator assemblies include `TouchSocket.Core.SourceGenerator` as an analyzer through `Src/Directory.Build.props`.
+生成器随 NuGet 分发，不需要取得或构建生成器仓库。区分 RPC 代理等用户声明生成与统一 Pro 通信实现注入；普通接入从内置通信示例开始。
 
-## General Rules
+## 查看实际输出
 
-- Do not hand-write generated code unless the task is specifically to inspect generated output.
-- Search generator attributes and incremental providers before changing public contracts.
-- When changing generator input attributes, build at least one consumer assembly.
-- Keep generator APIs compatible with the current repository's target frameworks and analyzer packaging style.
-- Check `AnalyzerReleases.Shipped.md` and `AnalyzerReleases.Unshipped.md` where present.
+在需要排查的消费项目中临时加入以下配置，然后重新构建。输出保留在该项目自己的 obj 中，不进入业务源码编译通配范围：
 
-## Assemblies
-
-| Generator | Use Area |
-|---|---|
-| `TouchSocket.Core.SourceGenerator` | Common generated helpers and analyzer support used by most assemblies. |
-| `TouchSocket.Rpc.SourceGenerator` | Shared RPC generated proxies, interface clients, server glue, or invocation helpers. |
-| `TouchSocket.Dmtp.SourceGenerator` | DMTP-specific RPC or actor generated contracts. |
-| `TouchSocket.WebApi.SourceGenerator` | WebApi generated clients/proxies or route binding helpers. |
-| `TouchSocket.JsonRpc.SourceGenerator` | JSON-RPC generated client/proxy contracts. |
-| `TouchSocket.XmlRpc.SourceGenerator` | XML-RPC generated client/proxy contracts. |
-| `TouchSocket.Mqtt.Rpc.SourceGenerator` | MQTT RPC generated client/proxy contracts. |
-| `TouchSocketPro.PlcBridges.SourceGenerator` | PLC object, field, operator, or bridge generated helpers. |
-
-## Search Patterns
-
-Use these patterns only when a TouchSocket/TouchSocketPro source checkout is available. Without a source checkout, inspect the consumer project's analyzer/package references, generated-output configuration, and nearby attribute usage instead.
-
-```powershell
-rg -n "IIncrementalGenerator|ISourceGenerator|GeneratorAttributeSyntaxContext|RegisterSourceOutput|SyntaxProvider" $TouchSocketRepo\Src\*.SourceGenerator
-rg -n "Attribute|RpcAttribute|WebApiAttribute|JsonRpcAttribute|XmlRpcAttribute|DmtpRpcAttribute|PlcFieldAttribute" $TouchSocketRepo\Src
-rg -n "Generated|partial|SourceGenerator|Generator" $TouchSocketRepo\XUnitTest $TouchSocketRepo\SimpleTest
+```xml
+<PropertyGroup>
+  <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+  <CompilerGeneratedFilesOutputPath>$(BaseIntermediateOutputPath)generated</CompilerGeneratedFilesOutputPath>
+</PropertyGroup>
 ```
 
-## RPC Generator Work
+```powershell
+dotnet restore $project
+dotnet build $project --no-restore
+```
 
-For RPC-related generator tasks:
+`$project` 是用户正在处理的实际工程。检查 analyzer 资产是否被排除、声明可见性、协议特性、命名空间和首条生成器诊断；修改声明或项目配置后重建，不编辑生成结果。生成器成功、代理编译成功和 RPC 往返成功分别验证。
 
-1. Identify the transport attribute: `DmtpRpcAttribute`, `WebApiAttribute`, `JsonRpcAttribute`, `XmlRpcAttribute`, or MQTT RPC-specific attributes.
-2. Inspect the concrete protocol generator and `TouchSocket.Rpc.SourceGenerator`.
-3. Inspect test interfaces under `XUnitTest`, especially RPC class libraries.
-4. Build the generator and a consumer project.
+## RPC 契约
 
-## PLC Generator Work
+RPC 方法的协议属性和 InvokeKey 要与服务端一致。先运行 [内置 DMTP 双端工程](../skills/touchsocket-rpc/references/examples.md)，确认服务注册、插件与普通调用可用，再按项目需求引入代理；不要把找不到代理误判为网络问题。
 
-For `TouchSocketPro.PlcBridges.SourceGenerator`:
+## Pro 多项目
 
-1. Inspect `PlcFieldAttribute` and `PlcFieldAttribute<T>`.
-2. Inspect `PlcObject`, `PlcDrive<TValue>`, `IPlcOperator<TValue>`, and generated extension expectations.
-3. Use `SimpleTest2\Program.cs` as an example of PLC object methods and operator-backed property set/get flows.
-4. Build `TouchSocketPro.PlcBridges.SourceGenerator` and `TouchSocketPro.PlcBridges`, then a sample or test project that consumes generated members.
+通信实现由一个项目生成，下游通过 ProjectReference 复用类型。下游只消费类型时无需重复引用 Pro；需要生成自己的代理或插件声明时，才直接引用 Pro 并保留其他符号追加：
+
+```xml
+<PropertyGroup>
+  <DefineConstants>$(DefineConstants);TSP_DISABLED</DefineConstants>
+</PropertyGroup>
+```
+
+`TSP_DISABLED` 停止通信实现注入，仍保留用户声明生成。检查实际 PrivateAssets，不为消除重复类型关闭所有运行时依赖传递。编译器支持、目标运行框架和模块要求分别核实；不要从相同类型名推断程序集身份相同。
