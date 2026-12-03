@@ -1,165 +1,135 @@
-# TouchSocket Skill
+# TouchSocket Skills
 
-这是一个面向 Codex 的 TouchSocket 专用 Skill 仓库，用于让 Codex 在实现、审查、重构或解释 TouchSocket / TouchSocketPro 相关代码时，优先遵循 TouchSocket 当前源码、程序集边界、配置方式、协议适配器、源码生成器和若汝棋茗风格约定。
+面向 TouchSocket / TouchSocketPro 用户的 15 个技能，覆盖组件选择、NuGet 引用、配置、实际通信、自定义协议、排错与迁移。总入口 `$touchsocket` 根据任务读取内置专项；专项也可以独立安装与调用。
 
-仓库根目录本身就是一个完整 Skill。安装后 Skill 名称为 `touchsocket`。
+## 技能划分
 
-另包含独立的 [touchsocket-upgrade-5](skills/touchsocket-upgrade-5/SKILL.md)，用于 4.3 → 5.0 的包、日志、DI、接收器、序列化及授权迁移。安装整个仓库后使用 `$touchsocket` 即会按任务读取内置升级规则，无需重复安装子技能。需要独立调用 `$touchsocket-upgrade-5` 时，再按下文单独安装。
+| 技能 | 负责的任务 |
+| --- | --- |
+| `touchsocket` | 总入口，识别任务并按需组合专项 |
+| `touchsocket-start` | 入门、组件选择、第一次收发，包含完整 TCP 双端模板 |
+| `touchsocket-setup` | NuGet、开源/Pro、模块、日志/DI、宿主、多项目类型共享 |
+| `touchsocket-networking` | TCP/UDP/TLS、串口、NamedPipe、Pipeline、分帧、请求响应、CoAP/KCP 入口核实 |
+| `touchsocket-data-adapters` | BytesPool、低分配构建解析、适配器、IoT/PLC/上位机、Modbus 风格 WaitPool |
+| `touchsocket-web` | HTTP、WebSocket、WebAPI、Socket.IO、Web 应用集成 |
+| `touchsocket-rpc` | RPC、DMTP、JSON/XML/MQTT RPC、代理、序列化、通道和文件 |
+| `touchsocket-mqtt` | MQTT 客户端、Broker、主题、订阅发布、会话 |
+| `touchsocket-industrial` | Modbus、S7、PLC Bridge、HSMS/SECS-II |
+| `touchsocket-redis` | RESP 客户端、命令、认证和实现范围内的兼容服务端 |
+| `touchsocket-ssh` | SSH 命令、Shell、SFTP 文件与服务端 |
+| `touchsocket-smb` | Pro SMB 共享、认证、目录、文件与共享服务端 |
+| `touchsocket-mcp` | MCP 工具、资源、提示模板、客户端与服务端 |
+| `touchsocket-troubleshoot` | 复现、定位、修复并验证已有问题 |
+| `touchsocket-upgrade-5` | 现有项目的包、类型、配置及 API 迁移 |
 
-## 适用场景
+专项的 SKILL.md 给出工作流程，references 按需提供实际入口、依赖、配置及验证。内置代码片段和可运行工程，不依赖官网、框架源码检出或开发者本机目录；不会为简单任务加载全部技能。
 
-当任务涉及以下内容时使用本 Skill：
+## Pro 组件
 
-- TouchSocket TCP、UDP、SSL、NamedPipe、SerialPort、KCP、Socket.IO、CoAP 等网络组件。
-- DMTP、RPC、WebApi、JsonRpc、XmlRpc、MQTT、MCP、Swagger、限流等消息与 RPC 组件。
-- TouchSocketPro 工业协议、Modbus、PLC bridge、专业版程序集和授权相关代码。
-- `TouchSocketConfig`、`DependencyProperty<T>`、`[GeneratorProperty]`、源生成配置扩展。
-- 自定义 TCP 客户端、服务端、Session、插件、数据包适配器、业务优先 API 设计。
-- `IBytesBuilder`、`IBytesWriter`、BytesPool、大小端读写、协议报文构建和解析。
-- 在可用的 TouchSocket/TouchSocketPro 源码、项目引用、包版本或公开资料中验证 API。
+专业功能按用途分配到各专项，覆盖 27 个模块、49 项组件入口，详见 [Pro 组件覆盖表](references/pro-components.md)。新增 UnixSocket、HttpTransportClient、通用 McpClient/McpServer、ASP.NET Core MCP，以及 DMTP/MQTT/HTTP 服务接口均提供包内使用入口。
 
-## 目录结构
-
-```text
-TouchSocketSkill/
-├── SKILL.md
-├── README.md
-├── LICENSE
-├── agents/
-│   └── openai.yaml
-├── references/
-│   ├── assembly-catalog.md
-│   ├── core-networking.md
-│   ├── industrial-pro.md
-│   ├── repository-workflow.md
-│   ├── rpc-http-messaging.md
-│   └── source-generators.md
-└── skills/
-    └── touchsocket-upgrade-5/
-        ├── SKILL.md
-        ├── agents/openai.yaml
-        └── references/
-            ├── api-migration.md
-            └── validation.md
-```
-
-## Skill 规范
-
-本仓库按 Codex Skill 规范组织：
-
-- `SKILL.md` 是必须文件，包含 YAML frontmatter 和主路由说明。
-- `references/` 放按需加载的详细参考资料，避免 `SKILL.md` 过大。
-- `agents/openai.yaml` 提供 Skill 列表展示所需的 UI 元数据。
-- 根目录保持可直接安装的 Skill 形态，不需要再包一层 `touchsocket/` 目录。
-
-`SKILL.md` 只保留入口规则、引用路由和通用工作原则；具体程序集、网络、RPC、工业协议、源生成器等细节放在 `references/` 中，符合渐进披露原则。
+补入 Pro Pipeline、DMTP 双向 RPC、MQTT、Modbus 主从站、S7 服务端、PLC Bridge、SMB、HTTP/2、WebSocket 升级和 Socket.IO 服务端的完整样板；SSH/SFTP 与 DMTP 专业扩展提供可移植方法。新样板使用独立包基线，不要求现有项目统一升级。
 
 ## 安装
 
-### 安装到本机 Codex Skills
-
-可以将仓库克隆或复制到 Codex skills 目录：
+在工作目录克隆仓库，使用 Node.js 18 或更新版本执行安装脚本：
 
 ```powershell
-git clone https://github.com/RRQM/TouchSocketSkill.git "$env:USERPROFILE\.codex\skills\touchsocket"
+git clone https://github.com/RRQM/TouchSocketSkill.git
+cd TouchSocketSkill
+node scripts/install-skills.mjs --list
+node scripts/install-skills.mjs --all
 ```
 
-如果已经克隆到其他目录，也可以复制：
+默认安装到 CODEX_HOME 下的 skills，未设置时使用用户目录 `.codex/skills`。也可以指定位置：
 
 ```powershell
-Copy-Item -Recurse -Force <repo-path> $env:USERPROFILE\.codex\skills\touchsocket
+node scripts/install-skills.mjs --all --dest D:/MyCodex/skills
 ```
 
-安装后，新会话中可通过 `$touchsocket` 显式触发，或在 TouchSocket 相关任务中自动触发。
+只安装总入口时，它自带全部专项文件供按需读取，无需另外安装才能读取。只安装某个专项时，它包含自己的资料，不依赖总入口或邻近技能：
 
-### 从 4.3 升级到 5.0
+```powershell
+node scripts/install-skills.mjs --skill touchsocket
+node scripts/install-skills.mjs --skill touchsocket-redis --skill touchsocket-mcp
+```
 
-已安装旧版技能时，先在技能检出目录检查本地改动，再按现有 Git 流程更新；不要直接覆盖本地定制。打开待升级项目的新会话，指定解决方案、目标版本与需要修复的范围，例如：
+`--all` 会安装总入口及 14 个可独立发现的专项。嵌套文件供总入口读取，不等于平台已单独注册该专项；需要 `$touchsocket-redis` 等独立调用时安装对应目录。
+
+安装会先检查所有目标目录，已有目录时整次拒绝覆盖，保留本地定制。更新已有安装时先查看 Git/本地差异，可在临时目录生成新包后合并。不要将安装目标放进当前源码检出目录。安装不修改产品项目、NuGet 源或机器全局配置。
+
+## 使用
 
 ```text
-使用 $touchsocket，将当前解决方案从 TouchSocket 4.3 升级到 5.0.0-beta.286。
-保留已有业务行为和包管理方式，修复兼容问题，运行完整方案构建和相关通信验证，记录未解决的问题。
-```
-
-版本号只是示例，替换为项目需要的目标版本。只想了解迁移成本时可写“只升级包并诊断，先不修业务代码”；只修一部分时明确写出日志、DI 或其他类别。技能会区分开源 DLL 与统一 Pro 源码包、运行框架与 C# 编译工具，以及构建、通信运行和授权验证。
-
-独立安装子技能时，在已克隆的本仓库根目录执行以下命令，目标目录应尚不存在：
-
-```powershell
-$upgradeSkillPath = Join-Path $env:USERPROFILE '.codex\skills\touchsocket-upgrade-5'
-if (Test-Path -LiteralPath $upgradeSkillPath) {
-    throw '升级技能目录已存在，请先检查本地定制并按原安装方式更新。'
-}
-Copy-Item -LiteralPath '.\skills\touchsocket-upgrade-5' -Destination $upgradeSkillPath -Recurse
-```
-
-新会话中用 `$touchsocket-upgrade-5` 替换上例的 `$touchsocket`。子技能包含自己的参考文件，不要求拥有本地 Pro 源码。技能中的历史验证版本不等于推荐目标版本，也不提供或替代 Pro 许可证。
-
-## 使用方式
-
-示例提示：
-
-```text
-使用 $touchsocket，基于 TouchSocket 实现一个业务优先的 TCP 客户端和服务端组件。
+使用 $touchsocket，我要连接串口仪表，帮我选择组件、配置项目并完成一次实际读取。
 ```
 
 ```text
-使用 $touchsocket，检查这个自定义 DataHandlingAdapter 是否符合 TouchSocket 当前源码约定。
+使用 $touchsocket-setup，检查现有解决方案，为 Pro 配置所需模块和共享通信类型。
 ```
 
 ```text
-使用 $touchsocket，按 TouchSocketConfig + GeneratorProperty 的方式重构这组协议配置。
+使用 $touchsocket-rpc，基于现有工程实现双向调用，检查超时、取消和重连后的 Actor。
 ```
 
-Codex 使用本 Skill 时应优先读取 `SKILL.md`，再根据任务路由读取对应参考文件：
+```text
+使用 $touchsocket-mcp，向现有 Web 应用增加一个只读 MCP 工具，复用原来的 DI 和鉴权。
+```
 
-- 通用仓库流程：`references/repository-workflow.md`
-- 程序集选择：`references/assembly-catalog.md`
-- TCP/UDP/适配器/Hosting：`references/core-networking.md`
-- RPC/HTTP/MQTT/MCP：`references/rpc-http-messaging.md`
-- 工业协议/专业版：`references/industrial-pro.md`
-- 源生成器：`references/source-generators.md`
+```text
+使用 $touchsocket-data-adapters，为物联网设备或 PLC 上位机实现自定义协议。
+使用 BytesPool 完成低分配构建解析；命令等待参考 Modbus 使用 WaitPool，并报告实测 B/op。
+```
 
-## 可选源码检出
+```text
+使用 $touchsocket-upgrade-5，将指定解决方案迁移到我要求的目标包，保留业务行为并记录验证结果。
+```
 
-本 Skill 不要求使用者拥有 TouchSocketPro 本地源码。若使用者本机有 TouchSocket/TouchSocketPro 源码检出，可在提示或环境说明中提供路径；文档中的 `$TouchSocketRepo` 仅表示这个可选源码根目录。
+下载后即可从内置代码起步。各专项的 `references/examples.md` 包含完整 C# 与项目配置，`assets/` 保存可直接构建的同一份工程；无需访问外部文档或提供框架源码。运行工程需要 .NET 10 SDK、正常 NuGet 还原；SSH 的编译与运行另需有效 Pro 授权，连接时还需主机凭据。示例使用已验证的包版本作为复现基线，不改变已有工程的目标版本。
 
-没有源码检出时，Codex 应根据当前项目引用、NuGet 包版本、已安装源码包、公开文档和用户提供的代码上下文判断 API，不应假设任何固定本机路径存在。
-
-## 核心约定
-
-- 不猜 API 名称；有源码时先用 `rg` 查源码和示例，没有源码时优先查项目引用、包版本和附近代码。
-- 自定义 TCP 客户端优先继承 `TcpClientBase`，业务 API 优先，不暴露底层发送/接收接口。
-- 自定义 TCP 服务端优先继承 `TcpService<TSessionClient>` 或 `TcpServiceBase<TSessionClient>`，使用自定义 Session 承载每连接业务能力。
-- 配置优先走 `TouchSocketConfig`、`DependencyProperty<T>` 和 `[GeneratorProperty]` 生成方法，不重复手写 `GetXxxOption` / `SetXxxOption`。
-- 协议 option 只放协议行为；host、port、日志、容器、插件等基础设施配置放在 `TouchSocketConfig` 对应扩展中。
-- 出站协议报文优先实现 `IBytesBuilder`，通过 `IBytesWriter` 写入，不用 `Build(Encoding encoding)` 这类返回缓冲区的自定义方法。
-- 接收生命周期内优先使用 `ReadOnlyMemory<byte>` / `ReadOnlySpan<byte>`，避免 `ToArray()` 和不必要的 `byte[]`。
-- 字符串写入 `IBytesWriter` 优先用 `WriteNormalString`、`WriteString`、`WriteVarString`。
-- 大小端读写优先用 TouchSocket.Core BytesPool、`WriterExtension`、`ReaderExtension`、`Span.WriteValue`、`ReadOnlySpan.ReadValue`、`TouchSocketBitConverter`。
-
-## 维护流程
-
-修改 Skill 后建议执行以下校验：
+例如进入已安装的 `touchsocket-redis` 目录执行：
 
 ```powershell
-$target = Join-Path $env:TEMP 'codex-pyyaml-validate'
-if (-not (Test-Path $target)) {
-    python -m pip install PyYAML -t $target --quiet
-}
-$env:PYTHONPATH = $target
-python <skill-creator-path>\scripts\quick_validate.py <repo-path>
+dotnet run --project assets/redis-loopback/Demo.csproj -c Release
 ```
 
-如果修改了参考文件中的具体 TouchSocket API 名称，且本机有源码检出，建议在 `$TouchSocketRepo\Src` 中用 `rg` 验证真实源码。
+它会自动启动本地服务、读写唯一测试键并清理退出，成功输出 `REDIS_LOOPBACK_PASS`。修改样板版本可追加 `-p:TouchSocketSampleVersion=目标版本`。
 
-## 发布前检查
+## 核心规则
 
-发布到 GitHub 前建议检查：
+- 开源组件 DLL 与统一 TouchSocketPro 源码包分别处理；后者按 TSP_* 启用模块，不沿用旧专业版分包安装清单。
+- 普通组件使用 TouchSocketConfig/SetupAsync；连接器及新协议宿主使用构造参数和直接属性，按具体类型选择。
+- Pro 多项目确定唯一通信类型归属，下游通过项目引用共享；需要用户代理生成时再核实 TSP_DISABLED。
+- 优先使用适配器、会话、插件、等待匹配和代理，解释框架如何完成用户任务，避免通用协议科普。
+- 区分还原、编译、连接、消息、业务及授权结果；设备、第三方互通、AOT 和发布只报告实际验证范围。
+
+## 维护与验证
+
+`catalog/skills.json` 维护技能列表与 UI 元数据，`catalog/components.json` 维护组件、包与 Pro 模块，`catalog/pro-modules.json` 登记全部 Pro 模块的依赖和内置指导入口。修改后同步生成资料；现有 UI 文件中的其他字段会保留。
 
 ```powershell
-git status --short
-git diff -- SKILL.md references agents README.md
+node scripts/sync-catalog.mjs
+node scripts/sync-catalog.mjs --check
+node scripts/sync-examples.mjs
+node scripts/sync-examples.mjs --check
+node scripts/validate-skills.mjs
+node --test tests/install-skills.test.mjs
 ```
 
-并至少运行一次 Skill 校验脚本，确保 frontmatter、名称和基础结构仍符合 Skill 规范。
+结构校验检查总入口路由、专项独立性、包内资料链接和组件归属，并拒绝官网跳转、外部指导链接及框架源码目录依赖。技能 frontmatter 另使用 Codex skill-creator 的 quick_validate.py 检查。安装测试使用临时目录验证实际产物、单独安装、已有定制保护及非法输入。
+
+入门模板运行验证使用本机实际可还原的包与 SDK：
+
+```powershell
+node scripts/verify-examples.mjs
+node scripts/verify-first-message.mjs --version $touchSocketVersion --framework net10.0
+node scripts/verify-data-adapters.mjs --version $touchSocketVersion --framework net10.0
+```
+
+必要时添加 `--nuget-config` 指定已有配置。验证器在临时目录创建两个消费工程，运行真实服务端/客户端、校验 UTF-8 回显及停止后端口释放，不修改当前业务项目。具体执行结果见 [验证记录](docs/validation.md)。
+
+数据适配器验证器单独创建 Core 消费工程，检查多种 writer、分帧与 WaitPool 竞争，分别测量连续 typed pull、复用跨段 reader、接口装箱及同步/挂起等待。构建解析以实测稳态 0 B/op 为目标，完整异步通信不按数组池名称推断零分配。
+
+`catalog/examples.json` 登记样板项目及基线；`sync-examples.mjs` 从内置 C# 生成代码片段和项目配置，校验模式防止两份代码漂移。`verify-examples.mjs` 先独立安装到临时目录，再构建并运行自动示例。Pro 工程默认缺授权时标记为未验证；可追加 `--pro-props FILE` 使用本机授权配置构建并运行闭环；远程 SSH/SMB 凭据示例只构建，不自动连接。也可用 `--configuration Debug --build-only` 检查 API 编译，明确不运行、不代表授权通过。安装器排除 bin/obj 等产物和本机 TouchSocketPro.props 授权配置。
+
+目录布局保持根目录可安装为 touchsocket，专项位于 skills/，生成器与项目核对资料由总入口按需读取。遵循本仓库 [许可证](LICENSE)。

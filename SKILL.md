@@ -1,61 +1,44 @@
 ---
 name: touchsocket
-description: Build, review, refactor, test, or explain code that uses or changes TouchSocket and TouchSocketPro. Use for .NET networking with TouchSocket TCP/UDP/SSL/NamedPipe/SerialPort, DMTP, RPC, WebApi, JsonRpc, XmlRpc, MQTT, MCP, Modbus, CoAP, Socket.IO, PLC bridges, hosting/AspNetCore integrations, source generators, package selection, or work inside a TouchSocket/TouchSocketPro source checkout.
+description: 使用 TouchSocket 或 TouchSocketPro 完成组件选型、项目接入、通信开发、排错和迁移。适用于跨组件任务、首次使用或尚未明确具体组件的需求；已明确的专项按内置技能路由处理。
 ---
 
 # TouchSocket
 
-## Start Here
+把需求落实为可用的通信功能。先利用请求和项目判断要连接什么、双方角色、消息格式和部署环境；信息足够时直接推进，不要求用户先了解框架术语。
 
-For a migration to TouchSocket 5.0, a 5.0 upgrade audit, or staged compatibility fixes, first read [TouchSocket 5.0 upgrade guidance](skills/touchsocket-upgrade-5/SKILL.md). Installing this root skill includes that guidance; do not require a second installation to follow its relative references. Its target-version migration rules take precedence over historical pre-5.0 API examples in this skill's references; applicable user and repository instructions still govern the work.
+## 按任务读取
 
-Use this skill whenever a task touches TouchSocket usage, package choice, source changes, examples, or API validation. If a TouchSocket/TouchSocketPro source checkout is available, treat it as the primary source of truth for implementation details. In command examples, `$TouchSocketRepo` means the optional local checkout root.
+以下文件随本技能分发，按需读取即可，不依赖子技能被单独安装。不要一次加载全部专项。已安装的同名专项也可独立使用。
 
-Before answering or editing:
+| 当前任务 | 读取 |
+| --- | --- |
+| 初次使用、组件选择、第一次通信 | [入门与选型](skills/touchsocket-start/SKILL.md) |
+| NuGet、开源/Pro、配置、模块、日志/DI、多项目 | [安装与配置](skills/touchsocket-setup/SKILL.md) |
+| TCP/UDP/TLS、串口、管道、连接收发、CoAP/KCP | [基础通信](skills/touchsocket-networking/SKILL.md) |
+| 自定义协议、IoT/PLC/上位机报文、BytesPool、适配器、WaitPool、低分配 | [数据处理适配器](skills/touchsocket-data-adapters/SKILL.md) |
+| HTTP、WebSocket、WebAPI、Socket.IO、Web 宿主 | [Web 通信](skills/touchsocket-web/SKILL.md) |
+| RPC、DMTP、代理、JSON/XML/MQTT RPC、文件/通道 | [远程调用](skills/touchsocket-rpc/SKILL.md) |
+| MQTT 客户端、Broker、主题、会话 | [MQTT](skills/touchsocket-mqtt/SKILL.md) |
+| Modbus、S7、PLC Bridge、HSMS/SECS-II | [工业通信](skills/touchsocket-industrial/SKILL.md) |
+| Redis 客户端或兼容服务端 | [Redis](skills/touchsocket-redis/SKILL.md) |
+| SSH/SFTP、远程命令与文件 | [SSH](skills/touchsocket-ssh/SKILL.md) |
+| SMB 共享、目录与文件服务 | [SMB](skills/touchsocket-smb/SKILL.md) |
+| MCP 工具、资源、提示模板、客户端/服务端 | [MCP](skills/touchsocket-mcp/SKILL.md) |
+| 复现、定位和修复已有问题 | [排错](skills/touchsocket-troubleshoot/SKILL.md) |
+| 升级、兼容性审计 | [升级](skills/touchsocket-upgrade-5/SKILL.md) |
 
-1. Identify the target assembly or protocol from the user request.
-2. Read the matching reference file below.
-3. When a source checkout is available, verify current API names in `$TouchSocketRepo\Src` with `rg` before writing code.
-4. When source examples are available, prefer `SimpleTest`, `SimpleTest2`, and `XUnitTest` over older prose docs.
-5. If public docs and source disagree, trust the source and tests for the version being edited.
+组合任务按实际依赖串联。例如首次接入仪表：选型 → 必要的安装配置 → 组件收发 → 验证。已有 MQTT 工程新增订阅直接进入 MQTT，不重复创建项目或安装整套依赖。
 
-## Reference Routing
+Pro 选型及新增入口读 [专业组件覆盖表](references/pro-components.md)。通用传输按使用它的协议进入专项：Pipeline/UnixSocket 在基础通信，HttpTransportClient 在 Web，McpClient/McpServer 在 MCP；不将所有协议写成 SetupAsync 模板。
 
-- General repo workflow, build facts, validation commands, and search patterns: read `references/repository-workflow.md`.
-- Package and assembly selection across all projects: read `references/assembly-catalog.md`.
-- Core services, TCP/UDP, adapters, NamedPipe, SerialPort, hosting, AspNetCore, CoAP, Socket.IO client: read `references/core-networking.md`.
-- RPC, DMTP, HTTP, WebApi, JsonRpc, XmlRpc, MQTT, MQTT RPC, MCP, Swagger, rate limiting: read `references/rpc-http-messaging.md`.
-- Industrial protocols and professional edition assemblies: read `references/industrial-pro.md`.
-- Source generators and generated-code contracts: read `references/source-generators.md`.
+## 共同判断
 
-## Working Rules
+- 用户项目实际解析的包决定 API。使用本技能内置的片段和可运行工程作为起点；已有项目按其真实 NuGet 引用、中央配置和编译诊断调整。
+- 开源 DLL 与统一 Pro 源码包是不同分发方式。采用统一源码包时安装 `TouchSocketPro` 并启用所需 `TSP_*`，不能把旧 Pro 分包当成当前安装方案。按需读 [包与组件索引](references/assembly-catalog.md)。
+- 普通配置型组件使用 `TouchSocketConfig` / `SetupAsync`；通用连接器及新协议宿主采用构造参数和直接属性。先识别入口，再写配置，不把一套生命周期套到所有类。
+- 优先使用框架已有会话管理、适配器、插件、等待匹配和代理能力，说明解决用户哪项工作，省略通用协议科普与无依据的性能承诺。
+- 自定义设备/业务二进制协议按数据处理适配器专项使用 BytesPool 的泛型 ref 编解码；请求等待参考 Modbus 用 WaitPool 完成。构建解析力求稳态 0 B/op，异步等待、装箱和完整通信另测分配。
+- 发送完成、收到响应、业务成功分别验证；给出执行入口、预期结果和停止方法。只做过编译时如实记录，不宣称设备互通或授权运行成功。
 
-- Do not guess namespaces, extension method names, or option names. Search the local source checkout first when available; otherwise infer from the user's project references, package version, and nearby code.
-- If a source checkout is available, start searches from `Src/<AssemblyName>` and then broaden to tests.
-- For TouchSocketPro professional features, first identify the target version's distribution. For 5.0 unified source packages, inspect package Readme/build assets and `Src/TouchSocketPro.Shared` when available; do not recommend historical `TouchSocketPro.*` runtime packages based on older references. Check licensing and module selection before assuming open-source behavior.
-- Prefer async APIs and current setup flow: `SetupAsync(new TouchSocketConfig()...)`, then `StartAsync()` for services or `ConnectAsync()` for clients.
-- Configure TouchSocket objects through `TouchSocketConfig`, commonly with `SetListenIPHosts`, `SetRemoteIPHost`, `ConfigureContainer`, `ConfigurePlugins`, protocol-specific `Set*Option`, and `SetDataHandlingAdapter`.
-- Add features through plugin-manager/container extension methods when available instead of manually wiring internal classes.
-- For plugin work, implement the smallest matching plugin interface, for example `ITcpReceivedPlugin`, `IHttpPlugin`, `IDmtpReceivedPlugin`, `IMqttReceivedPlugin`, `IWebApiRequestPlugin`, or Socket.IO plugin interfaces.
-- For data framing, use the built-in adapter types and templates when possible. Only create a custom adapter after checking existing adapters in `TouchSocket` and protocol assemblies.
-- For RPC endpoints, prefer typed attributes and generated/proxy patterns already present in the corresponding RPC assembly.
-- When changing code in TouchSocketPro, follow the repository's current style and do not preserve obsolete compatibility layers unless the user explicitly asks.
-
-## Common Source Searches
-
-Use these patterns when a TouchSocket/TouchSocketPro source checkout is available:
-
-```powershell
-rg -n "class TcpService|class TcpClient|SetListenIPHosts|SetRemoteIPHost" $TouchSocketRepo\Src\TouchSocket
-rg -n "ConfigurePlugins|ConfigureContainer|AddConsoleLogger|SetDataHandlingAdapter" $TouchSocketRepo\Src
-rg -n "UseDmtp|SetDmtpOption|DmtpRpc|IDmtp.*Plugin" $TouchSocketRepo\Src $TouchSocketRepo\SimpleTest
-rg -n "WebApiAttribute|JsonRpcAttribute|XmlRpcAttribute|RpcAttribute|DispatchProxy" $TouchSocketRepo\Src
-rg -n "MqttTcpClient|MqttTcpService|SetMqttConnectOptions|UseMqttWebSocket" $TouchSocketRepo\Src $TouchSocketRepo\SimpleTest
-rg -n "ModbusTcpMaster|ModbusTcpSlave|PlcBridgeService|PlcFieldAttribute" $TouchSocketRepo\Src $TouchSocketRepo\SimpleTest2
-```
-
-## Validation
-
-For repository changes, validate with the narrowest build or test that covers the touched assembly first. If the change crosses shared abstractions such as `TouchSocket.Core`, `TouchSocket`, `TouchSocket.Rpc`, or `TouchSocket.Dmtp`, broaden validation to affected dependent projects.
-
-Use `dotnet build` against the touched `.csproj` when possible. Use `XUnitTest` or the relevant sample only when the test surface actually covers the feature.
+需要检查消费工程时读 [项目内核对与扩展](references/repository-workflow.md)；生成输出缺失或修改契约时读 [源生成器](references/source-generators.md)。消费项目不执行产品版本递增、全仓打包或无关测试。
