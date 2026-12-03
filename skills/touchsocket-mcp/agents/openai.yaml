@@ -1,0 +1,5 @@
+interface:
+
+  default_prompt: "使用 $touchsocket-mcp，实现所需 MCP 能力并完成初始化、发现和调用验证。"
+  short_description: "开发 MCP 客户端与服务端，提供工具、资源、提示模板并验证真实调用"
+  display_name: "TouchSocket MCP"

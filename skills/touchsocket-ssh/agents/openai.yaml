@@ -1,0 +1,5 @@
+interface:
+
+  default_prompt: "使用 $touchsocket-ssh，完成应用中的 SSH 或 SFTP 功能并验证实际结果。"
+  short_description: "开发 SSH 认证、远程命令、Shell 与 SFTP 文件功能，处理结果与连接清理"
+  display_name: "TouchSocket SSH 与 SFTP"

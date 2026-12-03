@@ -1,0 +1,5 @@
+interface:
+
+  default_prompt: "使用 $touchsocket-redis，实现 Redis 接入并验证所需命令和返回结果。"
+  short_description: "接入 RESP 数据服务或实现所需范围的兼容服务端，验证认证、命令与结果"
+  display_name: "TouchSocket Redis"

@@ -1,0 +1,5 @@
+interface:
+
+  default_prompt: "使用 $touchsocket-smb，实现所需的 SMB 共享或文件功能，检查认证、操作结果及资源释放。"
+  short_description: "实现专业版 SMB 共享访问与文件操作，配置客户端认证、目录及服务端共享"
+  display_name: "TouchSocket SMB 共享"
