@@ -1,0 +1,5 @@
+interface:
+
+  default_prompt: "使用 $touchsocket-setup，检查当前工程并完成所需 NuGet 引用和组件配置。"
+  short_description: "配置 NuGet、开源或 Pro 分发、模块依赖、日志、DI 与多项目共享类型"
+  display_name: "TouchSocket 安装与配置"

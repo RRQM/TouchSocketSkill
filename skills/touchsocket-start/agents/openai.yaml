@@ -1,0 +1,5 @@
+interface:
+
+  default_prompt: "使用 $touchsocket-start，根据我的应用场景选择通信组件，并完成第一次收发。"
+  short_description: "从设备与业务需求选择通信组件，准备项目并完成可验证的第一次通信"
+  display_name: "TouchSocket 入门与选型"

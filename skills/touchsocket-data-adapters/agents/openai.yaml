@@ -1,0 +1,5 @@
+interface:
+
+  default_prompt: "使用 $touchsocket-data-adapters，基于 BytesPool 实现自定义协议与适配器，请求等待参考 Modbus 使用 WaitPool，实测稳态分配并优化到 0 B/op。"
+  short_description: "使用 BytesPool 构建解析设备与物联网协议，以 WaitPool 管理请求并实测分配"
+  display_name: "TouchSocket 数据处理适配器"
