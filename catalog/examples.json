@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "version": "5.0.0-beta.310",
+  "framework": "net10.0",
+  "examples": [
+    {
+      "skill": "touchsocket-start",
+      "directory": "tcp-echo/server",
+      "title": "TCP 服务端",
+      "packages": [
+        "TouchSocket"
+      ],
+      "mode": "interactive",
+      "marker": "TCP_READY",
+      "note": "在本专项根目录启动服务端，另一终端运行客户端；默认端口 7789，服务端按 Enter 停止。"
+    },
+    {
+      "skill": "touchsocket-start",
+      "directory": "tcp-echo/client",
+      "title": "TCP 客户端",
+      "packages": [
+        "TouchSocket"
+      ],
+      "mode": "interactive",
+      "marker": "TCP_PASS",
+      "note": "先运行同包服务端，再运行客户端；自动核对 UTF-8 回显并退出。"
+    },
+    {
+      "skill": "touchsocket-setup",
+      "directory": "configuration",
+      "title": "配置、DI 与日志",
+      "packages": [
+        "TouchSocket"
+      ],
+      "mode": "run",
+      "marker": "CONFIGURATION_PASS",
+      "note": "在随机回环端口启动并停止服务；容器拥有其注册的日志提供器。"
+    },
+    {
+      "skill": "touchsocket-networking",
+      "directory": "tcp-loopback",
+      "title": "TCP 自动回显",
+      "packages": [
+        "TouchSocket"
+      ],
+      "mode": "run",
+      "marker": "TCP_LOOPBACK_PASS",
+      "note": "同进程启动真实双端，终止符适配器分帧，核对正文并释放连接。"
+    },
+    {
+      "skill": "touchsocket-data-adapters",
+      "directory": "sensor-protocol",
+      "title": "BytesPool 自定义协议与 WaitPool",
+      "packages": [
+        "TouchSocket.Core"
+      ],
+      "mode": "run",
+      "marker": "CUSTOM_PROTOCOL_PASS",
+      "note": "包含完整报文、CRC、适配器与命令通道；测试半包、跨段、竞争及分配，使用 Release 运行。"
+    },
+    {
+      "skill": "touchsocket-web",
+      "directory": "http-loopback",
+      "title": "HTTP 插件与客户端",
+      "packages": [
+        "TouchSocket.Http"
+      ],
+      "mode": "run",
+      "marker": "HTTP_LOOPBACK_PASS",
+      "note": "验证 /hello 返回正文及 /missing 返回 404；不依赖浏览器或外部服务。"
+    },
+    {
+      "skill": "touchsocket-rpc",
+      "directory": "dmtp-loopback",
+      "title": "DMTP RPC 往返",
+      "packages": [
+        "TouchSocket.Dmtp"
+      ],
+      "mode": "run",
+      "marker": "DMTP_LOOPBACK_PASS",
+      "note": "包含服务定义、RpcStore 注册、协议插件和真实 Add 远程调用。"
+    },
+    {
+      "skill": "touchsocket-mqtt",
+      "directory": "mqtt-loopback",
+      "title": "MQTT Broker 与订阅发布",
+      "packages": [
+        "TouchSocket.Mqtt"
+      ],
+      "mode": "run",
+      "marker": "MQTT_LOOPBACK_PASS",
+      "note": "使用独立主题完成订阅和发布，验证 topic 与正文；回调内取得业务拥有的数据。"
+    },
+    {
+      "skill": "touchsocket-industrial",
+      "directory": "modbus-loopback",
+      "title": "Modbus TCP 主站与单寄存器模拟器",
+      "packages": [
+        "TouchSocket.Modbus"
+      ],
+      "mode": "run",
+      "marker": "MODBUS_LOOPBACK_PASS",
+      "note": "含完整 FC3/FC6 模拟器，主站写后读回 1234；这是模拟闭环，不是 PLC 设备互通验证。"
+    },
+    {
+      "skill": "touchsocket-redis",
+      "directory": "redis-loopback",
+      "title": "Redis 服务端与客户端",
+      "packages": [
+        "TouchSocket.Redis"
+      ],
+      "mode": "run",
+      "marker": "REDIS_LOOPBACK_PASS",
+      "note": "使用唯一键验证 SET、GET、EXPIRE，并只清理自己创建的键。"
+    },
+    {
+      "skill": "touchsocket-mcp",
+      "directory": "mcp-loopback",
+      "title": "MCP HTTP 工具闭环",
+      "packages": [
+        "TouchSocket.Mcp"
+      ],
+      "mode": "run",
+      "marker": "MCP_LOOPBACK_PASS",
+      "note": "包含工具定义、服务端和客户端，验证 initialize、list tools 与 Add 调用结果。"
+    },
+    {
+      "skill": "touchsocket-ssh",
+      "directory": "ssh-command",
+      "title": "SSH 只读命令",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "dependencies": {
+        "Microsoft.Bcl.Cryptography": "10.0.11",
+        "BouncyCastle.Cryptography": "2.7.0"
+      },
+      "symbols": [
+        "TSP_SSH"
+      ],
+      "mode": "build",
+      "marker": "SSH_COMMAND_PASS",
+      "note": "编译与运行均需有效 Pro 授权：首次构建会生成 TouchSocketPro.props，在本机填写许可证及要求的应用名后重新构建，不将真实许可证提交或分发。维护验证器默认将此项标记为未验证，可用 --pro-props FILE 提供本机配置进行构建；不自动连接。手动运行前提供 TOUCHSOCKET_SSH_HOST、TOUCHSOCKET_SSH_USER、TOUCHSOCKET_SSH_PASSWORD。需要主机指纹固定时按本包 SSH 信任策略说明核实支持范围。",
+      "version": "5.0.0-beta.328"
+    },
+    {
+      "skill": "touchsocket-networking",
+      "directory": "pro-pipeline",
+      "title": "Pro Pipeline 内存回显",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [],
+      "dependencies": {},
+      "mode": "run",
+      "marker": "PRO_PIPELINE_PASS",
+      "note": "完整管道双端，按实际读取长度 AdvanceTo；可替换成 TCP、NamedPipe 等匹配的连接器/监听器。"
+    },
+    {
+      "skill": "touchsocket-networking",
+      "directory": "pro-unixsocket",
+      "title": "Pro Unix Domain Socket 回显",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [],
+      "dependencies": {},
+      "mode": "run",
+      "marker": "PRO_UNIXSOCKET_PASS",
+      "note": "需要系统及运行时支持 Unix Domain Socket；使用唯一套接字路径，不覆盖已有文件，停止后检查路径释放。"
+    },
+    {
+      "skill": "touchsocket-web",
+      "directory": "pro-http",
+      "title": "Pro HttpServer / HttpTransportClient",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [
+        "TSP_HTTP"
+      ],
+      "dependencies": {},
+      "mode": "run",
+      "marker": "PRO_HTTP_PASS",
+      "note": "完整内存传输 HTTP 双端，连续两次请求验证响应读取与释放。"
+    },
+    {
+      "skill": "touchsocket-mcp",
+      "directory": "pro-mcp",
+      "title": "Pro McpServer / McpClient",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [
+        "TSP_MCP"
+      ],
+      "dependencies": {
+        "Microsoft.Extensions.AI.Abstractions": "10.2.0"
+      },
+      "mode": "run",
+      "marker": "PRO_MCP_PASS",
+      "note": "完整 Streamable HTTP 内存闭环：初始化、列举工具、调用并检查结构化结果、DELETE 关闭会话。"
+    },
+    {
+      "skill": "touchsocket-mcp",
+      "directory": "pro-mcp-host",
+      "title": "Pro MCP ASP.NET Core 宿主",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [
+        "TSP_MCP",
+        "TSP_ASPNETCORE"
+      ],
+      "dependencies": {
+        "Microsoft.Extensions.AI.Abstractions": "10.2.0",
+        "Microsoft.Extensions.Hosting.Abstractions": "10.0.0"
+      },
+      "mode": "run",
+      "marker": "PRO_MCP_HOST_PASS",
+      "note": "完整 Kestrel 随机端口与 TCP 客户端闭环；宿主拥有监听及服务生命周期。",
+      "frameworkReferences": [
+        "Microsoft.AspNetCore.App"
+      ]
+    },
+    {
+      "skill": "touchsocket-rpc",
+      "directory": "pro-dmtp",
+      "title": "Pro DMTP 通用宿主与双向 RPC",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [
+        "TSP_DMTP"
+      ],
+      "dependencies": {},
+      "mode": "run",
+      "marker": "PRO_DMTP_PASS",
+      "note": "包含验证令牌、双端 RpcStore、协议插件、正向及反向远程调用。"
+    },
+    {
+      "skill": "touchsocket-mqtt",
+      "directory": "pro-mqtt",
+      "title": "Pro MqttServer / MqttClient",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [
+        "TSP_MQTT"
+      ],
+      "dependencies": {},
+      "mode": "run",
+      "marker": "PRO_MQTT_PASS",
+      "note": "直接属性配置客户端和 Broker，通过 IMqttServer 管理服务；完成真实订阅发布正文核对。"
+    },
+    {
+      "skill": "touchsocket-industrial",
+      "directory": "pro-modbus",
+      "title": "Pro 通用 Modbus 主从站",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [
+        "TSP_MODBUS"
+      ],
+      "dependencies": {
+        "System.IO.Ports": "8.0.0"
+      },
+      "mode": "run",
+      "marker": "PRO_MODBUS_PASS",
+      "note": "完整主从站和内存寄存器，双方显式选择 Mbap 帧格式；RTU 承载需双方选择 Rtu，不能只改端口。"
+    },
+    {
+      "skill": "touchsocket-industrial",
+      "directory": "pro-s7",
+      "title": "Pro S7 服务端与客户端",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [
+        "TSP_S7"
+      ],
+      "dependencies": {},
+      "mode": "run",
+      "marker": "PRO_S7_PASS",
+      "note": "模拟数据块服务端，读、写、读回核对；不代表真实西门子 CPU 互通。"
+    },
+    {
+      "skill": "touchsocket-industrial",
+      "directory": "pro-plcbridge",
+      "title": "Pro PLC Bridge 驱动与点位",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [
+        "TSP_PLCBRIDGES"
+      ],
+      "dependencies": {},
+      "mode": "run",
+      "marker": "PRO_PLCBRIDGE_PASS",
+      "note": "内存驱动和类型化操作器读写闭环；真实设备改用对应驱动，验证地址映射及采集质量。"
+    },
+    {
+      "skill": "touchsocket-smb",
+      "directory": "smb-client",
+      "title": "Pro SMB 共享目录客户端",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [
+        "TSP_SMB"
+      ],
+      "dependencies": {},
+      "mode": "build",
+      "marker": "PRO_SMB_PASS",
+      "note": "手动设置 TOUCHSOCKET_SMB_HOST、USER、PASSWORD、SHARE（均带 TOUCHSOCKET_SMB_ 前缀），可选 DOMAIN、DIRECTORY。只读列目录，不连接默认远端。"
+    },
+    {
+      "skill": "touchsocket-web",
+      "directory": "pro-http2",
+      "title": "Pro HTTP/2 双端",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [
+        "TSP_HTTP"
+      ],
+      "mode": "run",
+      "marker": "PRO_HTTP2_PASS",
+      "note": "显式 HTTP/2 前言模式，验证响应协议版本和正文。"
+    },
+    {
+      "skill": "touchsocket-web",
+      "directory": "pro-websocket",
+      "title": "Pro HTTP 升级 WebSocket",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [
+        "TSP_HTTP"
+      ],
+      "mode": "run",
+      "marker": "PRO_WEBSOCKET_PASS",
+      "note": "服务端升级、客户端校验、文本回显与关闭完整闭环。"
+    },
+    {
+      "skill": "touchsocket-web",
+      "directory": "pro-socketio",
+      "title": "Pro Socket.IO 服务端与客户端",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [
+        "TSP_SOCKETIO"
+      ],
+      "mode": "run",
+      "marker": "PRO_SOCKETIO_PASS",
+      "note": "Socket.IO V4 polling 事件收发；服务端包含按需 Ack 处理，不代表第三方互通已验证。"
+    },
+    {
+      "skill": "touchsocket-smb",
+      "directory": "smb-loopback",
+      "title": "Pro SMB 只读共享双端",
+      "version": "5.0.0-beta.328",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [
+        "TSP_SMB"
+      ],
+      "mode": "run",
+      "marker": "PRO_SMB_LOOPBACK_PASS",
+      "note": "唯一临时空目录与随机回环凭据，服务端禁写，客户端验证目录访问，退出只删除自己的空目录。"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "skills": [
+    {
+      "name": "touchsocket",
+      "path": ".",
+      "title": "TouchSocket",
+      "summary": "按需选择通信组件，完成 TouchSocket 项目接入、配置、开发、排错与迁移",
+      "prompt": "使用 $touchsocket，根据当前项目和需求选择组件，完成必要配置、通信实现与验证。"
+    },
+    {
+      "name": "touchsocket-start",
+      "path": "skills/touchsocket-start",
+      "title": "TouchSocket 入门与选型",
+      "summary": "从设备与业务需求选择通信组件，准备项目并完成可验证的第一次通信",
+      "prompt": "使用 $touchsocket-start，根据我的应用场景选择通信组件，并完成第一次收发。"
+    },
+    {
+      "name": "touchsocket-setup",
+      "path": "skills/touchsocket-setup",
+      "title": "TouchSocket 安装与配置",
+      "summary": "配置 NuGet、开源或 Pro 分发、模块依赖、日志、DI 与多项目共享类型",
+      "prompt": "使用 $touchsocket-setup，检查当前工程并完成所需 NuGet 引用和组件配置。"
+    },
+    {
+      "name": "touchsocket-networking",
+      "path": "skills/touchsocket-networking",
+      "title": "TouchSocket 基础通信",
+      "summary": "实现 TCP、UDP、串口、命名管道及管道通信，正确处理报文与资源生命周期",
+      "prompt": "使用 $touchsocket-networking，实现当前通信需求并验证消息收发与资源清理。"
+    },
+    {
+      "name": "touchsocket-data-adapters",
+      "path": "skills/touchsocket-data-adapters",
+      "title": "TouchSocket 数据处理适配器",
+      "summary": "使用 BytesPool 构建解析设备与物联网协议，以 WaitPool 管理请求并实测分配",
+      "prompt": "使用 $touchsocket-data-adapters，基于 BytesPool 实现自定义协议与适配器，请求等待参考 Modbus 使用 WaitPool，实测稳态分配并优化到 0 B/op。"
+    },
+    {
+      "name": "touchsocket-web",
+      "path": "skills/touchsocket-web",
+      "title": "TouchSocket Web 通信",
+      "summary": "实现 HTTP、WebSocket、WebAPI 和 Socket.IO，并接入现有应用宿主",
+      "prompt": "使用 $touchsocket-web，完成当前 Web 通信功能及实际请求或消息验证。"
+    },
+    {
+      "name": "touchsocket-rpc",
+      "path": "skills/touchsocket-rpc",
+      "title": "TouchSocket RPC 与 DMTP",
+      "summary": "实现 RPC 契约、代理与 DMTP 扩展，处理序列化、调度、超时和双向调用",
+      "prompt": "使用 $touchsocket-rpc，完成远程调用契约、服务注册、客户端调用与验证。"
+    },
+    {
+      "name": "touchsocket-mqtt",
+      "path": "skills/touchsocket-mqtt",
+      "title": "TouchSocket MQTT",
+      "summary": "实现 MQTT 客户端或 Broker 的连接、订阅、发布、认证与会话管理",
+      "prompt": "使用 $touchsocket-mqtt，实现当前主题消息需求并验证订阅发布闭环。"
+    },
+    {
+      "name": "touchsocket-industrial",
+      "path": "skills/touchsocket-industrial",
+      "title": "TouchSocket 工业通信",
+      "summary": "实现 Modbus、S7、PLC Bridge 和 HSMS 设备读写与采集并明确验证范围",
+      "prompt": "使用 $touchsocket-industrial，根据设备资料完成协议接入、数据读写与验证。"
+    },
+    {
+      "name": "touchsocket-redis",
+      "path": "skills/touchsocket-redis",
+      "title": "TouchSocket Redis",
+      "summary": "接入 RESP 数据服务或实现所需范围的兼容服务端，验证认证、命令与结果",
+      "prompt": "使用 $touchsocket-redis，实现 Redis 接入并验证所需命令和返回结果。"
+    },
+    {
+      "name": "touchsocket-ssh",
+      "path": "skills/touchsocket-ssh",
+      "title": "TouchSocket SSH 与 SFTP",
+      "summary": "开发 SSH 认证、远程命令、Shell 与 SFTP 文件功能，处理结果与连接清理",
+      "prompt": "使用 $touchsocket-ssh，完成应用中的 SSH 或 SFTP 功能并验证实际结果。"
+    },
+    {
+      "name": "touchsocket-smb",
+      "path": "skills/touchsocket-smb",
+      "title": "TouchSocket SMB 共享",
+      "summary": "实现专业版 SMB 共享访问与文件操作，配置客户端认证、目录及服务端共享",
+      "prompt": "使用 $touchsocket-smb，实现所需的 SMB 共享或文件功能，检查认证、操作结果及资源释放。"
+    },
+    {
+      "name": "touchsocket-mcp",
+      "path": "skills/touchsocket-mcp",
+      "title": "TouchSocket MCP",
+      "summary": "开发 MCP 客户端与服务端，提供工具、资源、提示模板并验证真实调用",
+      "prompt": "使用 $touchsocket-mcp，实现所需 MCP 能力并完成初始化、发现和调用验证。"
+    },
+    {
+      "name": "touchsocket-troubleshoot",
+      "path": "skills/touchsocket-troubleshoot",
+      "title": "TouchSocket 排错",
+      "summary": "定位包还原、构建、配置、连接、收发、超时、内存与授权问题并验证修复",
+      "prompt": "使用 $touchsocket-troubleshoot，复现当前问题、定位根因并验证修复结果。"
+    },
+    {
+      "name": "touchsocket-upgrade-5",
+      "path": "skills/touchsocket-upgrade-5",
+      "title": "TouchSocket 5.0 升级",
+      "summary": "指导 TouchSocket 5.0 包迁移、日志与 DI 适配及编译诊断",
+      "prompt": "使用 $touchsocket-upgrade-5 将当前解决方案迁移到指定的 TouchSocket 5.0 版本，按授权范围修复并记录剩余问题。"
+    }
+  ]
+}

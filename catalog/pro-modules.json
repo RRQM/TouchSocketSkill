@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "modules": [
+    {
+      "id": "SOCKETS",
+      "symbol": null,
+      "dependencies": [
+        "CORE"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-networking",
+      "reference": "references/pro-transports.md"
+    },
+    {
+      "id": "ASPNETCORE",
+      "symbol": "TSP_ASPNETCORE",
+      "dependencies": [
+        "DMTP",
+        "HOSTING"
+      ],
+      "minimumFramework": "NET8_0_OR_GREATER",
+      "skill": "touchsocket-web",
+      "reference": "references/pro-hosting.md"
+    },
+    {
+      "id": "COAP",
+      "symbol": "TSP_COAP",
+      "dependencies": [
+        "SOCKETS"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-networking",
+      "reference": "references/connections.md"
+    },
+    {
+      "id": "CORE",
+      "symbol": null,
+      "dependencies": [],
+      "minimumFramework": null,
+      "skill": "touchsocket-data-adapters",
+      "reference": "references/bytespool.md"
+    },
+    {
+      "id": "DMTP",
+      "symbol": "TSP_DMTP",
+      "dependencies": [
+        "HTTP",
+        "NAMEDPIPE",
+        "RPC",
+        "SOCKETS"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-rpc",
+      "reference": "references/pro-extensions.md"
+    },
+    {
+      "id": "DMTP_PIXSTREAM",
+      "symbol": "TSP_DMTP_PIXSTREAM",
+      "dependencies": [
+        "DMTP"
+      ],
+      "minimumFramework": "NET8_0_OR_GREATER",
+      "skill": "touchsocket-rpc",
+      "reference": "references/pro-extensions.md"
+    },
+    {
+      "id": "HOSTING",
+      "symbol": "TSP_HOSTING",
+      "dependencies": [
+        "DMTP",
+        "SOCKETS"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-setup",
+      "reference": "references/configuration.md"
+    },
+    {
+      "id": "HTTP",
+      "symbol": "TSP_HTTP",
+      "dependencies": [
+        "SOCKETS"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-web",
+      "reference": "references/pro-http.md"
+    },
+    {
+      "id": "JSONRPC",
+      "symbol": "TSP_JSONRPC",
+      "dependencies": [
+        "WEBAPI"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-rpc",
+      "reference": "references/contracts.md"
+    },
+    {
+      "id": "MCP",
+      "symbol": "TSP_MCP",
+      "dependencies": [
+        "HTTP",
+        "NAMEDPIPE",
+        "RPC"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-mcp",
+      "reference": "references/examples.md"
+    },
+    {
+      "id": "MODBUS",
+      "symbol": "TSP_MODBUS",
+      "dependencies": [
+        "PLCBRIDGES",
+        "SERIALPORTS",
+        "SOCKETS"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-industrial",
+      "reference": "references/examples.md"
+    },
+    {
+      "id": "MQTT",
+      "symbol": "TSP_MQTT",
+      "dependencies": [
+        "HTTP"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-mqtt",
+      "reference": "references/examples.md"
+    },
+    {
+      "id": "MQTT_RPC",
+      "symbol": "TSP_MQTT_RPC",
+      "dependencies": [
+        "MQTT",
+        "RPC"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-rpc",
+      "reference": "references/contracts.md"
+    },
+    {
+      "id": "NAMEDPIPE",
+      "symbol": "TSP_NAMEDPIPE",
+      "dependencies": [
+        "SOCKETS"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-networking",
+      "reference": "references/pro-transports.md"
+    },
+    {
+      "id": "PLCBRIDGES",
+      "symbol": "TSP_PLCBRIDGES",
+      "dependencies": [
+        "SOCKETS"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-industrial",
+      "reference": "references/examples.md"
+    },
+    {
+      "id": "REDIS",
+      "symbol": "TSP_REDIS",
+      "dependencies": [
+        "SOCKETS"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-redis",
+      "reference": "references/examples.md"
+    },
+    {
+      "id": "RPC",
+      "symbol": "TSP_RPC",
+      "dependencies": [
+        "CORE"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-rpc",
+      "reference": "references/contracts.md"
+    },
+    {
+      "id": "RPC_RATELIMITING",
+      "symbol": "TSP_RPC_RATELIMITING",
+      "dependencies": [
+        "RPC"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-rpc",
+      "reference": "references/reliability.md"
+    },
+    {
+      "id": "S7",
+      "symbol": "TSP_S7",
+      "dependencies": [
+        "SOCKETS"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-industrial",
+      "reference": "references/examples.md"
+    },
+    {
+      "id": "SEMI",
+      "symbol": "TSP_SEMI",
+      "dependencies": [
+        "SOCKETS"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-industrial",
+      "reference": "references/protocols.md"
+    },
+    {
+      "id": "SERIALPORTS",
+      "symbol": "TSP_SERIALPORTS",
+      "dependencies": [
+        "SOCKETS"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-networking",
+      "reference": "references/pro-transports.md"
+    },
+    {
+      "id": "SMB",
+      "symbol": "TSP_SMB",
+      "dependencies": [
+        "SOCKETS"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-smb",
+      "reference": "references/smb.md"
+    },
+    {
+      "id": "SOCKETIO",
+      "symbol": "TSP_SOCKETIO",
+      "dependencies": [
+        "HTTP",
+        "SOCKETS"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-web",
+      "reference": "references/pro-http.md"
+    },
+    {
+      "id": "SSH",
+      "symbol": "TSP_SSH",
+      "dependencies": [
+        "SOCKETS"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-ssh",
+      "reference": "references/ssh.md"
+    },
+    {
+      "id": "WEBAPI",
+      "symbol": "TSP_WEBAPI",
+      "dependencies": [
+        "HTTP",
+        "RPC"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-web",
+      "reference": "references/web.md"
+    },
+    {
+      "id": "WEBAPI_SWAGGER",
+      "symbol": "TSP_WEBAPI_SWAGGER",
+      "dependencies": [
+        "WEBAPI"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-web",
+      "reference": "references/web.md"
+    },
+    {
+      "id": "XMLRPC",
+      "symbol": "TSP_XMLRPC",
+      "dependencies": [
+        "WEBAPI"
+      ],
+      "minimumFramework": null,
+      "skill": "touchsocket-rpc",
+      "reference": "references/contracts.md"
+    }
+  ]
+}
