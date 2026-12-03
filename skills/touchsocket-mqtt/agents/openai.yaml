@@ -1,0 +1,5 @@
+interface:
+
+  default_prompt: "使用 $touchsocket-mqtt，实现当前主题消息需求并验证订阅发布闭环。"
+  short_description: "实现 MQTT 客户端或 Broker 的连接、订阅、发布、认证与会话管理"
+  display_name: "TouchSocket MQTT"

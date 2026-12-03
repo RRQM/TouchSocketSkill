@@ -1,0 +1,5 @@
+interface:
+
+  default_prompt: "使用 $touchsocket-web，完成当前 Web 通信功能及实际请求或消息验证。"
+  short_description: "实现 HTTP、WebSocket、WebAPI 和 Socket.IO，并接入现有应用宿主"
+  display_name: "TouchSocket Web 通信"

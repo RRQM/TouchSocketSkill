@@ -1,0 +1,5 @@
+interface:
+
+  default_prompt: "使用 $touchsocket-rpc，完成远程调用契约、服务注册、客户端调用与验证。"
+  short_description: "实现 RPC 契约、代理与 DMTP 扩展，处理序列化、调度、超时和双向调用"
+  display_name: "TouchSocket RPC 与 DMTP"

@@ -1,0 +1,5 @@
+interface:
+
+  default_prompt: "使用 $touchsocket-industrial，根据设备资料完成协议接入、数据读写与验证。"
+  short_description: "实现 Modbus、S7、PLC Bridge 和 HSMS 设备读写与采集并明确验证范围"
+  display_name: "TouchSocket 工业通信"
