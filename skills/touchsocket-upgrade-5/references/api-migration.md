@@ -2,7 +2,7 @@
 
 ## 版本、框架与编译工具
 
-先识别目标版本，再选迁移规则。优先读取实际安装包的 Readme、nuspec、build/targets、生成器诊断与编译引用；有对应版本源码及测试时再交叉核实。手头较新源码只说明该检出状态，不能覆盖用户指定的旧包行为。
+先识别目标版本，再选迁移规则。优先读取实际安装包的 Readme、nuspec、build/targets、生成器诊断与编译引用；迁移片段内置在下文，按用户项目实际编译结果验证。
 
 | 核实项 | 迁移时的决策 |
 | --- | --- |
@@ -59,7 +59,7 @@ Application → Contracts → Communication → TouchSocketPro
 
 ### 模块与外部依赖
 
-Core、TCP、UDP、SSL 默认包含。不要为了省事给所有项目启用 `TSP_ALL`。按原项目真正使用的功能选择，检查目标版本的 `Packaging/Modules.json` 或包内说明。
+Core、TCP、UDP、SSL 默认包含。不要为了省事给所有项目启用 `TSP_ALL`。按原项目真正使用的功能选择，使用本技能内置的模块与依赖表。
 
 | 功能 | 编译符号 | 常见额外依赖 |
 | --- | --- | --- |
@@ -190,7 +190,7 @@ public override void Unpackage<TReader>(ref TReader reader)
 
 ## 生成源码与宿主名称冲突
 
-源码注入受消费项目的 global using 影响。定位诊断是否在 `obj/.../TouchSocketPro/...g.cs`，再检查原始源文件/生成器。
+源码注入受消费项目的 global using 影响。定位诊断是否在本项目的 `obj/.../TouchSocketPro/...g.cs`，检查消费项目声明、生成输出及实际包诊断；不要求取得框架原始文件或生成器仓库。
 
 - WinForms Timer 对比 `System.Threading.Timer`：在生成文件内明确使用线程 Timer。
 - ASP.NET Core HttpContext/HttpRequest/HttpResponse 对比 TouchSocket HTTP 类型：按实际模块限定，不给所有模块一律指向同一命名空间。
