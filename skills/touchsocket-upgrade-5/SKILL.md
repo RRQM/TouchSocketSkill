@@ -18,6 +18,7 @@ description: 将现有 TouchSocket 或 TouchSocketPro 项目迁移到指定的 5
 - 读取 [版本、框架与编译工具](references/api-migration.md#版本框架与编译工具)，分别核实目标运行框架、编译器语言版本、模块平台限制和实际解析包。当前源码、旧报告与已安装 NuGet 包不是同一个版本证据；技能中的 `.270` / `.286` 不是默认升级目标。
 - 消费项目升级不需要改产品版本。只有确需修产品源码时才走产品的版本递增、打包和测试流程；用户仅授权示例修复时不要修改产品实现。
 - 普通配置型组件和通用传输新宿主分别迁移。Pipeline、DmtpClient/DmtpServer、HttpServer、MqttClient/MqttServer 以及目标包支持的 McpServer 采用构造参数与直接配置时，不继续调用 SetupAsync；不要把所有组件机械改成同一种入口。
+- 通用传输入口迁到 `.349` 直接属性形状时，读 [传输配置迁移](references/api-migration.md#通用传输的直接属性配置)。去掉公开 KCP/UDP 选项包装，把默认参数放到对应属性；旧目标包仍按其真实 API 处理。
 
 ## 执行路径
 

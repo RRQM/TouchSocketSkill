@@ -147,7 +147,7 @@
       "skill": "touchsocket-networking",
       "directory": "pro-pipeline",
       "title": "Pro Pipeline 内存回显",
-      "version": "5.0.0-beta.328",
+      "version": "5.0.0-beta.349",
       "packages": [
         "TouchSocketPro"
       ],
@@ -155,7 +155,7 @@
       "dependencies": {},
       "mode": "run",
       "marker": "PRO_PIPELINE_PASS",
-      "note": "完整管道双端，按实际读取长度 AdvanceTo；可替换成 TCP、NamedPipe 等匹配的连接器/监听器。"
+      "note": "完整内存管道双端，通过 PipeOptions 属性配置背压，首次启动采集；按实际读取长度 AdvanceTo。"
     },
     {
       "skill": "touchsocket-networking",
@@ -385,6 +385,34 @@
       "mode": "run",
       "marker": "PRO_SMB_LOOPBACK_PASS",
       "note": "唯一临时空目录与随机回环凭据，服务端禁写，客户端验证目录访问，退出只删除自己的空目录。"
+    },
+    {
+      "skill": "touchsocket-networking",
+      "directory": "pro-kcp",
+      "title": "Pro KCP 可靠字节流回显",
+      "version": "5.0.0-beta.349",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [],
+      "dependencies": {},
+      "mode": "run",
+      "marker": "PRO_KCP_PASS",
+      "note": "直接设置 Conv、Mtu、窗口与资源属性；回环传输 128 KiB，客户端先发首包，按长度验证可靠字节流；KCP 关闭不产生远端 EOF。"
+    },
+    {
+      "skill": "touchsocket-networking",
+      "directory": "pro-udp",
+      "title": "Pro UDP 数据报与空报文",
+      "version": "5.0.0-beta.349",
+      "packages": [
+        "TouchSocketPro"
+      ],
+      "symbols": [],
+      "dependencies": {},
+      "mode": "run",
+      "marker": "PRO_UDP_PASS",
+      "note": "直接设置队列容量、连接上限及空闲超时；监听器启动后读取端口，逐段刷新并验证空数据报；本地回显不代表公网可靠送达。"
     }
   ]
 }

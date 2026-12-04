@@ -264,12 +264,14 @@
     },
     {
       "id": "kcp",
-      "name": "KCP",
+      "name": "KCP 通用传输",
       "package": null,
       "symbol": null,
-      "verifyAvailability": true,
       "skill": "touchsocket-networking",
-      "scenario": "先核实公共入口，内部中继类型不是独立组件证据"
+      "scenario": "KcpTransportConnector/Listener，直接属性、可靠有序字节流、首包发现会话与确认排空；样板基线 .349",
+      "proOnly": true,
+      "defaultIncluded": true,
+      "isNew": true
     },
     {
       "id": "unixsocket",
@@ -294,12 +296,12 @@
     },
     {
       "id": "transport-endpoints",
-      "name": "TCP / UDP EndPoint 构造",
+      "name": "TCP / UDP / KCP EndPoint 构造",
       "package": null,
       "symbol": null,
       "proOnly": true,
       "skill": "touchsocket-networking",
-      "scenario": "监听器直接接收 IPEndPoint，端口 0 动态绑定",
+      "scenario": "监听器接收 IPEndPoint；可选配置直接作为属性，启动时绑定端口 0",
       "defaultIncluded": true,
       "isNew": true
     },

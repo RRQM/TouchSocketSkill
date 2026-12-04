@@ -5,7 +5,7 @@
 | 组件/能力 | 配置与用途 | 内置入口 |
 | --- | --- | --- |
 | PipelineClient、PipelineEventClient、PipelineEventServer | 默认包含；手工管道或事件读写 | [基础通信代码](../skills/touchsocket-networking/references/examples.md) |
-| TCP/TLS、UDP、Memory、SharedMemory、NamedPipe、SerialPort、UnixSocket 传输 | TCP/UDP/内存/Unix 默认；其他按相应模块；不自动保证协议适配任意承载 | [传输选型](../skills/touchsocket-networking/references/pro-transports.md) |
+| TCP/TLS、UDP、KCP、Memory、SharedMemory、NamedPipe、SerialPort、UnixSocket 传输 | KCP 与直接属性样板为 .349；基础网络默认包含，其他按模块；仍需匹配协议语义 | [传输选型](../skills/touchsocket-networking/references/pro-transports.md) |
 | HttpServer / IHttpServer | TSP_HTTP，监听器及直接属性、服务与插件 | [HTTP 双端](../skills/touchsocket-web/references/examples.md) |
 | HttpTransportClient / IHttpTransportClient | 新增；TSP_HTTP，HTTP/1.1、HTTP/2、重定向、Upgrade/WebSocket | [HTTP 新入口](../skills/touchsocket-web/references/pro-http.md) |
 | WebAPI、Swagger、JSON/XML-RPC | TSP_WEBAPI/TSP_WEBAPI_SWAGGER/TSP_JSONRPC/TSP_XMLRPC | [Web](../skills/touchsocket-web/SKILL.md)、[RPC](../skills/touchsocket-rpc/SKILL.md) |

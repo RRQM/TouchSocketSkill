@@ -35,10 +35,10 @@
 | RPC 限流 | TouchSocket.Rpc.RateLimiting | TSP_RPC_RATELIMITING | RPC 调用限流，补 System.Threading.RateLimiting |
 | DMTP 像素流 | Pro 专有 | TSP_DMTP_PIXSTREAM | Pro 图像传输，核实平台及 SkiaSharp 本机依赖 |
 | SMB | Pro 专有 | TSP_SMB | SMB 共享客户端、认证、目录与文件操作 |
-| KCP | 先核实公开入口 | 核实目标包 | 先核实公共入口，内部中继类型不是独立组件证据 |
+| KCP 通用传输 · NEW | Pro 专有 | 默认包含 | KcpTransportConnector/Listener，直接属性、可靠有序字节流、首包发现会话与确认排空；样板基线 .349 |
 | Unix Domain Socket · NEW | Pro 专有 | 默认包含 | 本机可靠字节流，系统能力、唯一套接字路径及连接清理 |
 | Memory / SharedMemory 传输 | Pro 专有 | 默认包含 | 进程内闭环及本机进程间共享内存 |
-| TCP / UDP EndPoint 构造 · NEW | Pro 专有 | 默认包含 | 监听器直接接收 IPEndPoint，端口 0 动态绑定 |
+| TCP / UDP / KCP EndPoint 构造 · NEW | Pro 专有 | 默认包含 | 监听器接收 IPEndPoint；可选配置直接作为属性，启动时绑定端口 0 |
 | HttpTransportClient · NEW | Pro 专有 | TSP_HTTP | 通用传输 HTTP/1.1、HTTP/2、重定向与升级 |
 | HttpServer / IHttpServer · NEW | Pro 专有 | TSP_HTTP | 直接属性服务端、会话查询与连接管理 |
 | Socket.IO 服务端 | Pro 专有 | TSP_SOCKETIO | 事件、Ack、命名空间及 HTTP 传输接入 |

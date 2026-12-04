@@ -209,6 +209,24 @@ provider.UpdateFrame(pixels, width, height, stride);
 
 DXGI BGRA32 转 BGR24 时保留 B/G/R、跳过 alpha，逐行尊重 RowPitch。GDI 24bpp DIB 的行有四字节对齐，不可按 width*3 直接跨行读取。回调复用的采集缓冲区只在回调期间有效，异步保存需要明确所有权；UpdateFrame 在 `.270` 会复制像素到自己的缓冲区。SkiaSharp native assets 需验证发布平台，而非只看编译是否通过。
 
+## 通用传输的直接属性配置
+
+以下是 `5.0.0-beta.349` 样板使用的 API，不能套用到缺少这些成员的早期 beta。它只改变通用监听器和连接器的配置入口，普通 TcpClient、UdpSession、SerialPortClient 仍使用其既有 SetupAsync 流程。
+
+| 旧配置形状 | 当前通用入口 |
+| --- | --- |
+| KcpTransportOption / UdpTransportOption、Option / UdpOption | 直接设置监听器或连接器的 Conv、Mtu、ReceiveQueueCapacity 等实际属性，不新建替代包装类 |
+| TcpTransportListener(address, sslOption, handshakeTimeout) | 构造只保留 address；ServiceSslOption、HandshakeTimeout 作为属性 |
+| MemoryTransportListener(pipeOptions) | 无参构造；PipeOptions 属性 |
+| SerialPortTransportConnector/Listener(serialOption) | 无参构造；PortName、BaudRate、Parity、StopBits、缓冲区等直接属性 |
+| WebSocketTransportConnector(address, configure) | 构造只保留 address；ConfigureOptions 回调属性 |
+| HttpUpgradeTransportConnector(address, protocol, method) | 保留 address、protocol；Method 属性默认 GET，DMTP 设为 DMTP |
+| ASP.NET Core 监听器构造参数 pendingCapacity | 无参构造；PendingCapacity 属性，默认 128 |
+
+TCP、UDP、KCP 监听器均在首次 StartAsync 校验、采集属性并绑定，端口 0 的结果在启动后读取 LocalEndPoint。运行后修改属性不改变当前监听器或连接；重启创建新监听器，连接器重连时才采集新值。
+
+KCP 通用承载是可靠有序字节流。ConnectAsync 只表示本地就绪，客户端必须先发应用首包，服务端才能 Accept；双方 Conv 相同。CompleteSendAsync 等待已提交数据得到确认且不关闭输入；CloseAsync / Abort 不给远端发送 TCP 式 EOF。迁移消息边界或响应结束条件时保留长度/协议标记，不能只替换类型名。
+
 ## HTTP 会话与传输能力
 
 `.270` 的 `IHttpSession` / `IHttpSessionClient` 表达 HTTP 会话，不保证 TCP。`IP`、`Port`、`RemoteEndPoint` 属于 `ITcpSession` 能力，不应把所有 HTTP 会话强转为 TCP。

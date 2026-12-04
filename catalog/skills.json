@@ -26,7 +26,7 @@
       "name": "touchsocket-networking",
       "path": "skills/touchsocket-networking",
       "title": "TouchSocket 基础通信",
-      "summary": "实现 TCP、UDP、串口、命名管道及管道通信，正确处理报文与资源生命周期",
+      "summary": "实现 TCP、UDP、KCP、串口、命名管道及管道通信，正确配置属性与连接生命周期",
       "prompt": "使用 $touchsocket-networking，实现当前通信需求并验证消息收发与资源清理。"
     },
     {

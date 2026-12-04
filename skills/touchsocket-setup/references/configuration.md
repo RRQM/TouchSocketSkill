@@ -4,7 +4,7 @@
 | --- | --- |
 | TcpClient/TcpService、UdpSession、SerialPortClient、NamedPipe、普通协议组件 | TouchSocketConfig、SetupAsync，再 ConnectAsync/StartAsync |
 | Pipeline、DmtpClient/DmtpServer、HttpServer、MqttClient/MqttServer 等新宿主 | 构造参数给连接器/监听器，启动前配置直接属性、Services、PluginManager |
-| TransportConnection、连接器/监听器 | 构造参数、ConnectAsync/AcceptAsync 与释放，不伪造 SetupAsync |
+| TransportConnection、连接器/监听器 | 必需地址或依赖用构造参数，可选配置直接属性；StartAsync 时绑定、ConnectAsync/AcceptAsync 与释放，不伪造 SetupAsync 或 KCP/UDP 选项对象 |
 | Generic Host / ASP.NET Core | 注册服务并由宿主管理生命周期，不额外启动同端口服务 |
 
 先核对具体类型签名。同一命名空间的不同入口也可能采用不同配置模型，不机械替换类名。

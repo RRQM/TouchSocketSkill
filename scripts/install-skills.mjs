@@ -74,7 +74,11 @@ function main() {
           fs.cpSync(path.join(root, entry), path.join(target, entry), copyOptions);
         }
       } else {
-        fs.cpSync(path.join(root, skill.path), target, copyOptions);
+        // 目标根目录已由本次安装独占创建，逐项复制以兼容会拒绝现有目录的 Node/Windows 组合。
+        const source = path.join(root, skill.path);
+        for (const entry of fs.readdirSync(source)) {
+          fs.cpSync(path.join(source, entry), path.join(target, entry), copyOptions);
+        }
         fs.copyFileSync(path.join(root, 'LICENSE'), path.join(target, 'LICENSE'), fs.constants.COPYFILE_EXCL);
       }
       console.log(`Installed ${skill.name} -> ${target}`);

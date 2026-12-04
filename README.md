@@ -9,7 +9,7 @@
 | `touchsocket` | 总入口，识别任务并按需组合专项 |
 | `touchsocket-start` | 入门、组件选择、第一次收发，包含完整 TCP 双端模板 |
 | `touchsocket-setup` | NuGet、开源/Pro、模块、日志/DI、宿主、多项目类型共享 |
-| `touchsocket-networking` | TCP/UDP/TLS、串口、NamedPipe、Pipeline、分帧、请求响应、CoAP/KCP 入口核实 |
+| `touchsocket-networking` | TCP/UDP/KCP/TLS、串口、NamedPipe、Pipeline、直接属性、分帧与请求响应 |
 | `touchsocket-data-adapters` | BytesPool、低分配构建解析、适配器、IoT/PLC/上位机、Modbus 风格 WaitPool |
 | `touchsocket-web` | HTTP、WebSocket、WebAPI、Socket.IO、Web 应用集成 |
 | `touchsocket-rpc` | RPC、DMTP、JSON/XML/MQTT RPC、代理、序列化、通道和文件 |
@@ -98,7 +98,7 @@ dotnet run --project assets/redis-loopback/Demo.csproj -c Release
 ## 核心规则
 
 - 开源组件 DLL 与统一 TouchSocketPro 源码包分别处理；后者按 TSP_* 启用模块，不沿用旧专业版分包安装清单。
-- 普通组件使用 TouchSocketConfig/SetupAsync；连接器及新协议宿主使用构造参数和直接属性，按具体类型选择。
+- 普通组件使用 TouchSocketConfig/SetupAsync；通用传输入口只在构造时接收必需地址或依赖，可选配置直接属性，不添加 KCP/UDP 选项包装。直接属性与 KCP/UDP 样板使用 .349，其他样板保留各自基线。
 - Pro 多项目确定唯一通信类型归属，下游通过项目引用共享；需要用户代理生成时再核实 TSP_DISABLED。
 - 优先使用适配器、会话、插件、等待匹配和代理，解释框架如何完成用户任务，避免通用协议科普。
 - 区分还原、编译、连接、消息、业务及授权结果；设备、第三方互通、AOT 和发布只报告实际验证范围。

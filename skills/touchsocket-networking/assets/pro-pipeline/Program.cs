@@ -3,7 +3,10 @@ using System.Text;
 using TouchSocket.Sockets;
 
 using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(15));
-using var listener = new MemoryTransportListener();
+using var listener = new MemoryTransportListener
+{
+    PipeOptions = new System.IO.Pipelines.PipeOptions(pauseWriterThreshold: 65536, resumeWriterThreshold: 32768)
+};
 await using var server = new PipelineEventServer(listener)
 {
     Received = async (session, buffer, token) =>

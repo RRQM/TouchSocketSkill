@@ -1,6 +1,6 @@
 ---
 name: touchsocket-networking
-description: 使用 TouchSocket 开发 TCP、UDP、TLS、串口、NamedPipe、Pipeline、适配器及请求响应；核实 CoAP/KCP 入口。适用于连接、收发和自定义通信组件，不用于替代具体工业或消息协议。
+description: 使用 TouchSocket 开发 TCP、UDP、KCP、TLS、串口、NamedPipe、Pipeline、适配器及请求响应，核实 CoAP 能力。适用于连接、收发和自定义通信组件，不用于替代具体工业或消息协议。
 ---
 
 # 基础通信
@@ -9,7 +9,7 @@ description: 使用 TouchSocket 开发 TCP、UDP、TLS、串口、NamedPipe、Pi
 
 任务重点是自定义报文、设备协议或稳态分配优化时，优先使用已安装/总入口内置的 touchsocket-data-adapters 专项。独立使用本技能时仍按本地说明选择 BytesPool，并以 Modbus 的 WaitPool 流程完成自定义请求等待，不为每个请求新建 TaskCompletionSource。
 
-开源按组件选择 TouchSocket、TouchSocket.SerialPorts、TouchSocket.NamedPipe、TouchSocket.CoAP。统一 Pro 只引用 TouchSocketPro 并启用所需模块；基础 TCP/UDP/TLS/Pipeline 默认包含，现代串口另需 System.IO.Ports。保留现有中央包配置和实际包版本，不混装提供相同类型的开源 DLL。
+开源按组件选择 TouchSocket、TouchSocket.SerialPorts、TouchSocket.NamedPipe、TouchSocket.CoAP。统一 Pro 只引用 TouchSocketPro 并启用所需模块；基础 TCP/UDP/KCP/TLS/Pipeline 默认包含，现代串口另需 System.IO.Ports。保留现有中央包配置和实际包版本，不混装提供相同类型的开源 DLL。
 
 实现完整的配置、连接/监听、收发、取消/断线和资源收尾。先做一次可观察的消息往返，再检查当前改动涉及的分包、并发和错误恢复。物理串口或设备不可用时明确报告编译/模拟范围。
 
@@ -21,4 +21,6 @@ description: 使用 TouchSocket 开发 TCP、UDP、TLS、串口、NamedPipe、Pi
 
 ## Pro 专业组件
 
-[Pro 传输与 UnixSocket](references/pro-transports.md) 随技能提供。新通用宿主使用构造参数及直接属性；普通配置型组件沿用 SetupAsync。统一引用 TouchSocketPro、启用需要的 TSP_*，不能混装重复定义同名通信类型的开源 DLL。
+[Pro 传输、直接属性与 KCP](references/pro-transports.md) 随技能提供。直接属性样板基线为 `5.0.0-beta.349`，不要将此形状套到不支持它的旧 beta。构造参数只保留必需地址或依赖，可选队列、窗口、超时、串口参数直接设置属性；普通配置型组件沿用 SetupAsync。
+
+KCP 回答必须区分本地就绪、收到首包后接受会话、协议握手和业务响应；不得把 KCP 当原生 UDP 数据报或承诺远端 EOF。UDP 的每段数据报与空报文、KCP 的多次字节流读取分别使用对应内置工程验证。
