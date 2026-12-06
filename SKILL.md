@@ -15,6 +15,7 @@ description: 使用 TouchSocket 或 TouchSocketPro 完成组件选型、项目�
 | --- | --- |
 | 初次使用、组件选择、第一次通信 | [入门与选型](skills/touchsocket-start/SKILL.md) |
 | NuGet、开源/Pro、配置、模块、日志/DI、多项目 | [安装与配置](skills/touchsocket-setup/SKILL.md) |
+| ConsoleAction、控制台菜单、启动参数与交互命令 | [安装与配置](skills/touchsocket-setup/SKILL.md) |
 | TCP/UDP/TLS、串口、管道、连接收发、CoAP/KCP | [基础通信](skills/touchsocket-networking/SKILL.md) |
 | 自定义协议、IoT/PLC/上位机报文、BytesPool、适配器、WaitPool、低分配 | [数据处理适配器](skills/touchsocket-data-adapters/SKILL.md) |
 | HTTP、WebSocket、WebAPI、Socket.IO、Web 宿主 | [Web 通信](skills/touchsocket-web/SKILL.md) |
