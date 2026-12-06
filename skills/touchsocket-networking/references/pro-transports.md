@@ -49,7 +49,7 @@ var connector = new KcpTransportConnector(remoteIPHost) { Conv = 42, Mtu = 1200 
 
 KCP 的 ConnectAsync 返回表示本地 UDP/KCP 已就绪，不能据此判断对端在线或认证成功。客户端先发送应用首包，服务端 AcceptAsync 才能交付连接；不要先等待 Accept 再启动第一次发送。Conv 是会话标识，不代替上层认证。
 
-KCP 是流，不能依赖发送边界、每段长度或一次 ReadAsync 得到完整业务消息。使用已约定长度或上层解析器，AdvanceTo 之前完成消费；大数据双向流程同时推进发送与接收，避免背压互相阻塞。
+KCP 是流，不能依赖发送边界、每段长度或一次 ReadAsync 得到完整业务消息。业务分帧统一走 `CustomDataHandlingAdapter` + `TryParseRequest`（见数据处理适配器），不在回调里手写长度判断与拼接缓存；`AdvanceTo` 之前完成消费，大数据双向流程同时推进发送与接收，避免背压互相阻塞。
 
 CompleteSendAsync 停止新输出并等待已提交数据被确认，返回后仍可接收响应，不等待对端关闭。CloseAsync / Abort 终止本地连接，远端通过空闲或死链检测回收，不发送 TCP 式 FIN。用长度或协议标记确定响应完整；长期空闲时按应用协议配置心跳与 IdleTimeout。停止 KCP 监听器会关闭共享 UDP Socket 及其管理的连接。
 
@@ -73,6 +73,6 @@ UnixSocket 的 EndPoint 构造要求 AddressFamily.Unix；现代 .NET 还可直�
 
 PipelineClient 手动读 Input 时，每次 ReadAsync 后按实际消费位置 AdvanceTo；ReadOnlySequence 只在该次读取有效，不能 AdvanceTo 后保存其中内存。ReadLocker/WriteLocker 用于与其他管道操作协调；同一输入只保留一个消费者。
 
-PipelineEventClient/Server 的 Received 回调适合业务事件；不要在事件回调之外再读同一条输入。回显示例会分段写回并等待 FlushAsync，未假定一次读取等于一帧。自定义 IoT/PLC 报文采用 BytesPool 泛型编解码及 WaitPool；管道本身不替代协议分帧。
+自定义协议只在 `PipelineServer/Client`（新包更名为 `PipelineTransportServer/Client`）上分帧：读取循环复用 `PooledBytesReader`，用适配器 `TryParseRequest(ref reader, out packet)` 逐帧取出，再 `AdvanceTo(Buffer.GetPosition(reader.BytesRead), Buffer.End)` 保留未消费半帧；不要在 `Received` 回调或框架接收循环旁另起解码。`PipelineEventServer/Client` 的回调返回后按 End 推进，未消费的半帧直接丢失，只适合整包业务事件与回显。自定义 IoT/PLC 报文采用 BytesPool 泛型编解码及 WaitPool；管道本身不替代协议分帧。
 
 TLS 配置证书、主机名、信任链和需要的 ALPN，不使用无条件通过校验。连接器由创建者管理，协议客户端拥有每次建立的连接；先取消业务并等待退出，再释放持有的连接/监听器。

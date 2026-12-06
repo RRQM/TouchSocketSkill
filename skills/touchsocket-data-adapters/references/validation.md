@@ -22,7 +22,7 @@ Flags 0 表示请求、1 表示响应、2 表示上报。等待样板响应为�
 
 Received 回调中处理完整模型，在借用载荷失效前 TryComplete；主动上报走单独业务路径。连接关闭时 channel.Close，等待在途及排队调用退出，再 Dispose。发送委托也必须遵守连接关闭和取消，不让已断线的发送永久挂起。
 
-普通回调将 struct 装箱为 IRequestInfo 的开销单独测量。严格控制分配时可在支持的 Pipeline/协议宿主读取循环里复用 PooledBytesReader 做 typed pull，消费模型后按 BytesRead 推进底层 PipeReader；Input 只由一个读取者拥有，不能在普通客户端原有接收循环旁再起第二个读取者。
+普通回调将 struct 装箱为 IRequestInfo 的开销单独测量。严格控制分配时在 `PipelineServer/Client` 或协议宿主的读取循环里复用 `PooledBytesReader`，循环条件固定为 `TryParseRequest(ref reader, out var packet)`，消费模型后按 `reader.BytesRead` 推进底层 `PipeReader`；半包保留与断线重连各跑一次，确认未消费字节没有被 `AdvanceTo(End)` 丢弃。`Input` 只由一个读取者拥有，不能在普通客户端原有接收循环旁再起第二个读取者。`PipelineEventServer/Client` 的回调在返回后按 End 推进，不能用来验证分帧。
 
 ## 分配测量
 

@@ -38,7 +38,7 @@ Pro 选型及新增入口读 [专业组件覆盖表](references/pro-components.m
 - 开源 DLL 与统一 Pro 源码包是不同分发方式。采用统一源码包时安装 `TouchSocketPro` 并启用所需 `TSP_*`，不能把旧 Pro 分包当成当前安装方案。按需读 [包与组件索引](references/assembly-catalog.md)。
 - 普通配置型组件使用 `TouchSocketConfig` / `SetupAsync`；通用传输入口的必需地址、名称或依赖走构造参数，具有默认值的可选配置直接暴露属性。不要新建公开选项包装类，或继续使用已移除的 KCP/UDP 选项对象；PipeOptions 与已有 TLS 证书配置按框架类型复用。先核实目标包版本，再选择配置方式。
 - 优先使用框架已有会话管理、适配器、插件、等待匹配和代理能力，说明解决用户哪项工作，省略通用协议科普与无依据的性能承诺。
-- 自定义设备/业务二进制协议按数据处理适配器专项使用 BytesPool 的泛型 ref 编解码；请求等待参考 Modbus 用 WaitPool 完成。构建解析力求稳态 0 B/op，异步等待、装箱和完整通信另测分配。
+- 自定义设备/业务二进制协议按数据处理适配器专项使用 BytesPool 的泛型 ref 编解码；解析入口统一为 `CustomDataHandlingAdapter<TRequest>` + `TryParseRequest`，通用传输自建读循环也显式调用它，不在事件回调里手写拼帧；请求等待参考 Modbus 用 WaitPool 完成。构建解析力求稳态 0 B/op，异步等待、装箱和完整通信另测分配。
 - 发送完成、收到响应、业务成功分别验证；给出执行入口、预期结果和停止方法。只做过编译时如实记录，不宣称设备互通或授权运行成功。
 
 需要检查消费工程时读 [项目内核对与扩展](references/repository-workflow.md)；生成输出缺失或修改契约时读 [源生成器](references/source-generators.md)。消费项目不执行产品版本递增、全仓打包或无关测试。

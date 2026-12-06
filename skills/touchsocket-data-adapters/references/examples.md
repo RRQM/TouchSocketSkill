@@ -682,7 +682,7 @@ public sealed class SensorAdapter : CustomDataHandlingAdapter<SensorPacket>
 {
     public SensorAdapter() => MaxPackageSize = SensorPacket.HeaderLength + SensorPacket.MaximumPayload + 2;
 
-    // 本解析器只在整帧完成后创建值模型，半包由未消费输入保存。
+    // 解析入口只由基类 TryParseRequest 循环调用 Filter；半包由未消费输入保存。
     protected override bool IsBeCached(in SensorPacket request) => false;
 
     protected override FilterResult Filter<TReader>(ref TReader reader, bool beCached, ref SensorPacket request)
